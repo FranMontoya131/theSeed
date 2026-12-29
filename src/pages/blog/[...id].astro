@@ -1,0 +1,30 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import FormattedDate from '@/components/FormattedDate.astro';
+import { getEntries } from '@/entries';
+import Base from '@/layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = await getEntries('blog');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+}
+
+const { entry } = Astro.props;
+const { title, description, date, tags } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={title} description={description}>
+  <article>
+    <h1>{title}</h1>
+    <p class="muted">
+      <FormattedDate date={date} />
+      {tags.length > 0 && ` · ${tags.join(', ')}`}
+    </p>
+    <Content />
+  </article>
+</Base>

@@ -1,0 +1,20 @@
+---
+import EntryList from '@/components/EntryList.astro';
+import { getEntries } from '@/entries';
+import Base from '@/layouts/Base.astro';
+import { SITE } from '@/site';
+
+const posts = (await getEntries('blog')).slice(0, 3);
+const projects = (await getEntries('proyectos')).slice(0, 3);
+---
+
+<Base>
+  <h1>{SITE.name}</h1>
+  <p>{SITE.description}</p>
+
+  <h2>Proyectos</h2>
+  <EntryList entries={projects} />
+
+  <h2>Últimas entradas</h2>
+  <EntryList entries={posts} />
+</Base>

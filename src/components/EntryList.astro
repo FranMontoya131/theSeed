@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  entries: CollectionEntry<'blog' | 'proyectos'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+{entries.length === 0 && <p class="muted">Todavía no hay nada por aquí.</p>}
+<ul>
+  {
+    entries.map(({ collection, id, data }) => (
+      <li>
+        <a href={`/${collection}/${id}/`}>{data.title}</a>
+        <p>{data.description}</p>
+        <small class="muted">
+          <FormattedDate date={data.date} />
+          {'status' in data && ` · ${data.status}`}
+        </small>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  a {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0.25rem 0;
+  }
+</style>

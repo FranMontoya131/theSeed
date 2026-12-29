@@ -1,0 +1,28 @@
+{
+  "name": "semillero",
+  "description": "Blog personal y vitrina de proyectos.",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "typecheck": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  },
+  "resolutions": {
+    "unifont": "0.7.4"
+  },
+  "dependencies": {
+    "astro": "^6.4.8"
+  }
+}

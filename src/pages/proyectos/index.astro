@@ -1,0 +1,12 @@
+---
+import EntryList from '@/components/EntryList.astro';
+import { getEntries } from '@/entries';
+import Base from '@/layouts/Base.astro';
+
+const entries = await getEntries('proyectos');
+---
+
+<Base title="Proyectos" description="Proyectos personales en los que trabajo.">
+  <h1>Proyectos</h1>
+  <EntryList entries={entries} />
+</Base>
