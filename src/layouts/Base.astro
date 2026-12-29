@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import ThemeToggle from '@/components/ThemeToggle.astro';
 import { NAV, SITE } from '@/site';
 
 interface Props {
@@ -19,6 +20,43 @@ const isCurrent = (href: string) =>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f6fbfd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#011d2c" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // En línea y antes de pintar la página, para evitar un destello del tema equivocado.
+      (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const saved = () => {
+          try {
+            return localStorage.getItem('theme');
+          } catch {
+            return null;
+          }
+        };
+        const apply = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+            meta.content = theme === 'dark' ? '#011d2c' : '#f6fbfd';
+          }
+        };
+        const sync = () => {
+          const theme = saved();
+          const valid = theme === 'light' || theme === 'dark';
+          apply(valid ? theme : system.matches ? 'dark' : 'light');
+        };
+        sync();
+        system.addEventListener('change', sync);
+        document.addEventListener('theme:toggle', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('theme', next);
+          } catch {
+            // Sin almacenamiento, el cambio dura solo esta página.
+          }
+          apply(next);
+        });
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
@@ -35,6 +73,7 @@ const isCurrent = (href: string) =>
             </a>
           ))
         }
+        <ThemeToggle />
       </nav>
     </header>
     <main><slot /></main>
@@ -46,7 +85,7 @@ const isCurrent = (href: string) =>
   header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
     padding: 1.5rem 0;
@@ -56,17 +95,26 @@ const isCurrent = (href: string) =>
   .brand {
     font-size: 1.25rem;
     font-weight: 700;
+    color: var(--text);
     text-decoration: none;
   }
 
   nav {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
   }
 
   nav a:not([aria-current]) {
     color: var(--text);
     text-decoration: none;
+  }
+
+  nav a[aria-current] {
+    font-weight: 600;
+    text-decoration: underline 3px var(--accent);
+    text-underline-offset: 0.4em;
   }
 
   footer {

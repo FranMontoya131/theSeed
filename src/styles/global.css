@@ -1,10 +1,37 @@
+/*
+ * Paleta de marca. Los componentes usan los tokens semánticos, nunca estos colores.
+ * Azules (calma, confianza): fondo, texto y enlaces; ocupan casi toda la página.
+ * Ámbar y naranja (energía, acción): solo acentos. Sobre fondo claro no
+ * tienen contraste para texto; úsalos como relleno con texto --on-action.
+ */
 :root {
+  --sky: #8ecae6;
+  --blue: #219ebc;
+  --navy: #023047;
+  --amber: #ffb703;
+  --orange: #fb8500;
+
   color-scheme: light dark;
-  --bg: light-dark(#f7faf8, #0b1613);
-  --text: light-dark(#16241f, #e3ece8);
-  --muted: light-dark(#53665f, #9ab0a8);
-  --accent: light-dark(#0f6f5c, #6fd3b5);
-  --border: light-dark(#d5e0db, #24382f);
+  --bg: light-dark(#f6fbfd, #011d2c);
+  --surface: light-dark(#e4f2f8, var(--navy));
+  --text: light-dark(var(--navy), #e4f2f8);
+  --muted: light-dark(#41616f, #9dbfd0);
+  --link: light-dark(#126782, var(--sky));
+  --border: light-dark(#c3dfeb, #0f4a66);
+  --control: light-dark(#1b86a0, var(--blue));
+  --accent: light-dark(var(--orange), var(--amber));
+  --action: var(--amber);
+  --action-hover: var(--orange);
+  --on-action: var(--navy);
+}
+
+/* Sin data-theme (sin JavaScript) manda la preferencia del sistema. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,
@@ -38,7 +65,23 @@ h3 {
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--navy);
 }
 
 img {
@@ -54,4 +97,42 @@ pre {
 
 .muted {
   color: var(--muted);
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--surface);
+  font-size: 0.9em;
+}
+
+blockquote {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 4px solid var(--accent);
+  color: var(--muted);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--control);
+  border-radius: 0.5rem;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--surface);
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.button.primary:hover {
+  background: var(--action-hover);
 }

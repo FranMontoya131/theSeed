@@ -27,7 +27,8 @@ const { Content } = await render(entry);
     {
       (repo || demo) && (
         <p>
-          {repo && <a href={repo}>Código</a>} {demo && <a href={demo}>Demo</a>}
+          {demo && <a class="button primary" href={demo}>Demo</a>}{' '}
+          {repo && <a class="button" href={repo}>Código</a>}
         </p>
       )
     }
