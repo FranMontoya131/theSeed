@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '@/styles/global.css';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import { NAV, SITE } from '@/site';
@@ -57,6 +58,7 @@ const isCurrent = (href: string) =>
         });
       })();
     </script>
+    <Font cssVariable="--font-roboto" preload={[{ style: 'normal' }]} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
