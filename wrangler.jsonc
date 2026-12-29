@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "theseed",
+  "compatibility_date": "2026-12-29",
+  // Sitio estático: sin código de Worker, solo se publican los archivos de dist/.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

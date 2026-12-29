@@ -1,6 +1,7 @@
 # Build
 dist/
 .astro/
+.wrangler/
 
 # Dependencias
 node_modules/
@@ -9,6 +10,7 @@ node_modules/
 *.log
 
 # Variables de entorno
+.dev.vars*
 .env
 .env.*
 !.env.example

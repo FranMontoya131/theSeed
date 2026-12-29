@@ -45,8 +45,8 @@ El código es abierto para que veas cómo trabajo, no solo el resultado final.
 ## 🚀 Correrlo en local
 
 ```bash
-npm install
-npm run dev
+npx yarn@1.22.22 install
+npx yarn@1.22.22 dev
 ```
 
 Abre `http://localhost:4321` en tu navegador.
