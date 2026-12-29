@@ -6,7 +6,7 @@ Hecho con [Astro](https://astro.build) y TypeScript, sin framework de interfaz.
 
 ## Requisitos
 
-- Node.js 22.12 o superior (`.nvmrc` indica la versión usada en desarrollo)
+- Node.js 22.23.4 o superior (`.nvmrc` indica la versión usada en desarrollo)
 - Yarn 1.22
 
 ## Uso
