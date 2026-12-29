@@ -1,50 +1,69 @@
-# Semillero
+<div align="center">
 
-Blog personal y vitrina de proyectos: un lugar donde las ideas germinan y se dan a conocer.
+# 👋 Hola, soy Javi
 
-Hecho con [Astro](https://astro.build) y TypeScript, sin framework de interfaz.
+### Construyo productos web, y aquí cuento cómo.
 
-## Requisitos
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 
-- Node.js 22.23.4 o superior (`.nvmrc` indica la versión usada en desarrollo)
-- Yarn 1.22
+[🐙 GitHub](https://github.com/FranMontoya131)
 
-## Uso
+</div>
 
-```sh
-yarn install
-yarn dev
+## 🎯 Propósito
+
+Este es el código de mi sitio personal y blog, hecho con Astro. Aquí documento mis proyectos: qué problema resuelven, cómo los construí y qué aprendí.
+
+El código es abierto para que veas cómo trabajo, no solo el resultado final.
+
+## 🧭 Qué encontrarás
+
+- 🛠️ **Proyectos:** el problema, las decisiones y el resultado
+- ✍️ **Blog:** lo que aprendo, incluidos los errores
+- 📄 **CV:** en web y en PDF
+- 🔗 **Contacto:** LinkedIn y redes
+
+## 📏 Las reglas de este sitio
+
+- ⚡ 95 o más en Lighthouse
+- ♿ Accesible desde el primer día
+- 🪶 JavaScript solo donde aporta algo
+
+## 🗺️ Roadmap
+
+- [ ] Primer deploy en Cloudflare
+- [ ] Dominio propio
+- [ ] Diseño base y modo oscuro
+- [ ] Sección de proyectos
+- [ ] Blog
+- [ ] CV descargable
+- [ ] Primer proyecto y primer artículo
+
+## 🚀 Correrlo en local
+
+```bash
+npm install
+npm run dev
 ```
 
-| Comando          | Acción                                        |
-| ---------------- | --------------------------------------------- |
-| `yarn dev`       | Servidor local en `http://localhost:4321`     |
-| `yarn typecheck` | Revisa los tipos                              |
-| `yarn build`     | Revisa los tipos y genera el sitio en `dist/` |
-| `yarn preview`   | Sirve localmente el sitio generado            |
+Abre `http://localhost:4321` en tu navegador.
 
-## Publicar contenido
+## 🌿 Cómo trabajo
 
-Cada archivo Markdown es una página, y el nombre del archivo define su URL.
+`main` siempre refleja lo que está publicado. Cada cambio nace en una rama corta y llega por pull request:
 
-**Entrada de blog**, en `src/content/blog/`:
+| Rama | Uso |
+|---|---|
+| `feat/` | Funciones nuevas |
+| `fix/` | Correcciones |
+| `content/` | Artículos y proyectos |
+| `chore/` | Configuración |
 
-```yaml
 ---
-title: Título
-description: Resumen corto
-date: 2026-12-29
-tags: [opcional]
-draft: true # opcional: solo visible en desarrollo
----
-```
 
-**Proyecto**, en `src/content/proyectos/`: los mismos campos, más:
-
-```yaml
-status: en progreso # idea | en progreso | terminado
-repo: https://github.com/usuario/repo # opcional
-demo: https://ejemplo.com # opcional
-```
-
-El nombre, la descripción y el menú del sitio se editan en `src/site.ts`.
+<div align="center">
+<sub>Hecho en El Salvador 🇸🇻 con café ☕ y muchos commits</sub>
+</div>
