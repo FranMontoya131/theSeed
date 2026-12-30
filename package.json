@@ -25,6 +25,9 @@
   "dependencies": {
     "animejs": "^5.1.0",
     "astro": "^7.5.5",
-    "sharp": "^0.35.4"
+    "sharp": "0.35.5"
+  },
+  "resolutions": {
+    "sharp": "0.35.5"
   }
 }
