@@ -85,9 +85,8 @@ const isCurrent = (href: string) =>
     <a class="skip button primary" href="#contenido">{t.skip}</a>
     <header>
       <div class="container bar">
-        <a class="brand" href={localePath(lang, '/')}>
+        <a class="brand" href={localePath(lang, '/')} aria-label={SITE.name}>
           <img src="/favicon.svg" alt="" width="36" height="36" />
-          {SITE.name}
         </a>
         <nav aria-label={t.mainNav}>
           {
@@ -143,12 +142,6 @@ const isCurrent = (href: string) =>
 
   .brand {
     display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text);
-    text-decoration: none;
   }
 
   nav {
