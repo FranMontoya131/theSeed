@@ -2,7 +2,7 @@ import type { Lang } from '@/i18n';
 
 type Localized = Record<Lang, string>;
 
-/** Tipo de cada tecnología; define el color de su etiqueta. */
+/** Tipo de cada aptitud; define el color de su etiqueta. */
 export const SKILLS = {
   HTML5: 'language',
   JavaScript: 'language',
@@ -14,27 +14,29 @@ export const SKILLS = {
   Firebase: 'server',
   Laravel: 'server',
   'Node.js': 'server',
+  'Desarrollo ágil': 'method',
 } as const;
 
-export interface Job {
-  role: Localized;
-  company: string;
+/** Un trabajo o un estudio. */
+export interface Milestone {
+  title: Localized;
+  organization: string;
   /** Mes en formato `AAAA-MM`. */
   start: string;
-  /** Sin valor si es el trabajo actual. */
+  /** Sin valor si sigue en curso. */
   end?: string;
   type?: 'fullTime' | 'partTime';
-  location: string;
+  location?: string;
   remote?: boolean;
   summary: Localized;
   skills: (keyof typeof SKILLS)[];
 }
 
 /** Del trabajo más reciente al más antiguo. */
-export const EXPERIENCE: Job[] = [
+export const EXPERIENCE: Milestone[] = [
   {
-    role: { es: 'Frontend Developer', en: 'Frontend Developer' },
-    company: 'Doral Overseas',
+    title: { es: 'Frontend Developer', en: 'Frontend Developer' },
+    organization: 'Doral Overseas',
     start: '2021-11',
     type: 'partTime',
     location: 'San José, Costa Rica',
@@ -46,8 +48,8 @@ export const EXPERIENCE: Job[] = [
     skills: ['React', 'TypeScript', 'Tailwind', 'Node.js', 'Firebase', 'JavaScript'],
   },
   {
-    role: { es: 'Frontend Developer', en: 'Frontend Developer' },
-    company: 'Vínculos Estratégicos',
+    title: { es: 'Frontend Developer', en: 'Frontend Developer' },
+    organization: 'Vínculos Estratégicos',
     start: '2020-09',
     end: '2021-10',
     type: 'fullTime',
@@ -59,8 +61,8 @@ export const EXPERIENCE: Job[] = [
     skills: ['Angular', 'Firebase', 'Node.js'],
   },
   {
-    role: { es: 'Analista Programador', en: 'Programmer Analyst' },
-    company: 'i-Strategies',
+    title: { es: 'Analista Programador', en: 'Programmer Analyst' },
+    organization: 'i-Strategies',
     start: '2019-05',
     end: '2020-08',
     type: 'fullTime',
@@ -72,8 +74,8 @@ export const EXPERIENCE: Job[] = [
     skills: ['React', 'Firebase', 'JavaScript', 'HTML5'],
   },
   {
-    role: { es: 'Programador de PHP', en: 'PHP Developer' },
-    company: 'Grupo Invictus',
+    title: { es: 'Programador de PHP', en: 'PHP Developer' },
+    organization: 'Grupo Invictus',
     start: '2018-11',
     end: '2019-01',
     location: 'San Salvador, El Salvador',
@@ -82,6 +84,24 @@ export const EXPERIENCE: Job[] = [
       en: 'Development of web applications with Laravel.',
     },
     skills: ['PHP', 'Laravel'],
+  },
+];
+
+/** Del estudio más reciente al más antiguo. */
+export const EDUCATION: Milestone[] = [
+  {
+    title: {
+      es: 'Técnico en Ingeniería de Sistemas Informáticos',
+      en: 'Technical Degree in Computer Systems Engineering',
+    },
+    organization: 'ITCA FEPADE',
+    start: '2017-02',
+    end: '2018-11',
+    summary: {
+      es: 'Programación informática, aplicaciones específicas.',
+      en: 'Computer programming, specific applications.',
+    },
+    skills: ['Desarrollo ágil', 'JavaScript'],
   },
 ];
 

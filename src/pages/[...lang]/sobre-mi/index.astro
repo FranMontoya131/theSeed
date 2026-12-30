@@ -1,9 +1,9 @@
 ---
 import photo from '@/assets/perfil.jpg';
-import ExperienceList from '@/components/ExperienceList.astro';
 import ProfilePhoto from '@/components/ProfilePhoto.astro';
+import Timeline from '@/components/Timeline.astro';
 import YearsSince from '@/components/YearsSince.astro';
-import { CAREER_START } from '@/experience';
+import { CAREER_START, EDUCATION, EXPERIENCE } from '@/experience';
 import { langPaths, useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
 import { AUTHOR } from '@/site';
@@ -29,7 +29,12 @@ const { t } = useI18n(Astro.url);
   <section aria-labelledby="titulo-experiencia">
     <h2 id="titulo-experiencia">{t.experience}</h2>
     <p class="summary">{t.experienceSummary}</p>
-    <ExperienceList />
+    <Timeline items={EXPERIENCE} />
+  </section>
+
+  <section aria-labelledby="titulo-educacion">
+    <h2 id="titulo-educacion">{t.education}</h2>
+    <Timeline items={EDUCATION} />
   </section>
 </Base>
 
@@ -64,7 +69,7 @@ const { t } = useI18n(Astro.url);
   }
 
   h2 {
-    margin: 0;
+    margin: 0 0 2rem;
     font-size: 1.6rem;
     text-decoration: underline wavy 3px var(--accent);
     text-decoration-skip-ink: none;
@@ -72,6 +77,6 @@ const { t } = useI18n(Astro.url);
   }
 
   .summary {
-    margin: 1.5rem 0 2rem;
+    margin: 0 0 2rem;
   }
 </style>

@@ -1,8 +1,13 @@
 ---
-import { EXPERIENCE, SKILLS } from '@/experience';
+import { SKILLS, type Milestone } from '@/experience';
 import { useI18n } from '@/i18n';
 
+interface Props {
+  items: Milestone[];
+}
+
 const { lang, t } = useI18n(Astro.url);
+const { items } = Astro.props;
 
 const formatMonth = (month: string) =>
   new Date(`${month}-01`).toLocaleDateString(lang, {
@@ -14,23 +19,23 @@ const formatMonth = (month: string) =>
 
 <ol role="list">
   {
-    EXPERIENCE.map(({ role, company, start, end, type, location, remote, summary, skills }) => (
+    items.map(({ title, organization, start, end, type, location, remote, summary, skills }) => (
       <li class:list={{ current: !end }}>
-        <h3>{role[lang]}</h3>
-        <p class="company">{[company, type && t[type]].filter(Boolean).join(' · ')}</p>
+        <h3>{title[lang]}</h3>
+        <p class="organization">{[organization, type && t[type]].filter(Boolean).join(' · ')}</p>
         <p class="muted meta">
           <span class="period">
             <time datetime={start}>{formatMonth(start)}</time>
             {' – '}
             {end ? <time datetime={end}>{formatMonth(end)}</time> : t.present}
           </span>
-          {` · ${location}`}
+          {location && ` · ${location}`}
           {remote && ` · ${t.remote}`}
         </p>
         <p>{summary[lang]}</p>
         <ul role="list" aria-label={t.skills}>
           {skills.map((skill) => (
-            <li class={SKILLS[skill]}>{skill}</li>
+            <li class={SKILLS[skill]}>{skill === 'Desarrollo ágil' ? t.agile : skill}</li>
           ))}
         </ul>
       </li>
@@ -83,7 +88,7 @@ const formatMonth = (month: string) =>
     margin: 0.5rem 0 0.75rem;
   }
 
-  .company {
+  .organization {
     margin: 0.15rem 0 0;
     color: var(--link);
     font-weight: 500;
@@ -124,5 +129,9 @@ const formatMonth = (month: string) =>
 
   .server {
     --tone: var(--orange);
+  }
+
+  .method {
+    --tone: var(--sky);
   }
 </style>
