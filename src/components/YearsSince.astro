@@ -13,9 +13,25 @@ const { month } = Astro.props;
 
 <script>
   // El sitio es estático: se recalcula en el navegador para no depender del último build.
+  import { animate } from 'animejs';
   import { yearsSince } from '@/dates';
 
+  // Respeta a quien pide menos movimiento. Con una conexión lenta el número ya se leyó: no se anima.
+  const shouldAnimate =
+    matchMedia('(prefers-reduced-motion: no-preference)').matches && performance.now() < 2500;
+
   for (const element of document.querySelectorAll<HTMLElement>('[data-years-since]')) {
-    element.textContent = String(yearsSince(element.dataset.yearsSince!));
+    const years = yearsSince(element.dataset.yearsSince!);
+    element.textContent = String(years);
+
+    if (shouldAnimate) {
+      const counter = { value: 0 };
+      animate(counter, {
+        value: years,
+        duration: 1000,
+        ease: 'outQuad',
+        onUpdate: () => (element.textContent = String(Math.round(counter.value))),
+      });
+    }
   }
 </script>
