@@ -1,15 +1,18 @@
 ---
 import { Font } from 'astro:assets';
 import '@/styles/global.css';
+import SocialLinks from '@/components/SocialLinks.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import { NAV, SITE } from '@/site';
 
 interface Props {
   title?: string;
   description?: string;
+  /** La página controla su propio ancho, en vez de usar la columna de lectura. */
+  wide?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, wide = false } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const isCurrent = (href: string) =>
   href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href);
@@ -65,36 +68,66 @@ const isCurrent = (href: string) =>
     <meta property="og:description" content={description} />
   </head>
   <body>
+    <a class="skip button primary" href="#contenido">Saltar al contenido</a>
     <header>
-      <a class="brand" href="/">{SITE.name}</a>
-      <nav aria-label="Principal">
-        {
-          NAV.map(({ href, label }) => (
-            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-              {label}
-            </a>
-          ))
-        }
+      <div class="container bar">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          {SITE.name}
+        </a>
+        <nav aria-label="Principal">
+          {
+            NAV.map(({ href, label }) => (
+              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
         <ThemeToggle />
-      </nav>
+      </div>
     </header>
-    <main><slot /></main>
-    <footer class="muted">© {new Date().getFullYear()} {SITE.name}</footer>
+    <main id="contenido" tabindex="-1" class:list={{ 'container reading': !wide }}>
+      <slot />
+    </main>
+    <footer class="muted">
+      <div class="container bar">
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
+        <SocialLinks />
+      </div>
+    </footer>
   </body>
 </html>
 
 <style>
-  header {
+  .skip {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+  }
+
+  .skip:not(:focus) {
+    transform: translateY(-200%);
+  }
+
+  .bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding: 1.5rem 0;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem;
+  }
+
+  header {
     border-bottom: 1px solid var(--border);
   }
 
   .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--text);
@@ -103,25 +136,47 @@ const isCurrent = (href: string) =>
 
   nav {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.25rem;
+    gap: 0.25rem;
   }
 
-  nav a:not([aria-current]) {
+  nav a {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
     color: var(--text);
+    font-weight: 500;
     text-decoration: none;
   }
 
+  nav a:hover {
+    background: var(--surface);
+  }
+
   nav a[aria-current] {
-    font-weight: 600;
-    text-decoration: underline 3px var(--accent);
-    text-underline-offset: 0.4em;
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  main:focus {
+    outline: none;
   }
 
   footer {
-    padding: 1.5rem 0;
     border-top: 1px solid var(--border);
     font-size: 0.9rem;
+  }
+
+  /* En móvil, el menú pasa a su propia fila. */
+  @media (width < 40rem) {
+    nav {
+      order: 1;
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  @media (width >= 40rem) {
+    nav {
+      margin-left: auto;
+    }
   }
 </style>
