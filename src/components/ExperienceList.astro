@@ -19,9 +19,11 @@ const formatMonth = (month: string) =>
         <h3>{role[lang]}</h3>
         <p class="company">{[company, type && t[type]].filter(Boolean).join(' · ')}</p>
         <p class="muted meta">
-          <time datetime={start}>{formatMonth(start)}</time>
-          {' – '}
-          {end ? <time datetime={end}>{formatMonth(end)}</time> : t.present}
+          <span class="period">
+            <time datetime={start}>{formatMonth(start)}</time>
+            {' – '}
+            {end ? <time datetime={end}>{formatMonth(end)}</time> : t.present}
+          </span>
           {` · ${location}`}
           {remote && ` · ${t.remote}`}
         </p>
@@ -90,6 +92,11 @@ const formatMonth = (month: string) =>
   .meta {
     margin: 0;
     font-size: 0.9rem;
+  }
+
+  .period {
+    color: var(--highlight);
+    font-weight: 600;
   }
 
   ul {

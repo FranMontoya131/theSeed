@@ -1,86 +1,16 @@
 ---
-import { Image } from 'astro:assets';
-import photo from '@/assets/perfil.jpg';
-import ExperienceList from '@/components/ExperienceList.astro';
+import EntryList from '@/components/EntryList.astro';
+import { getEntries } from '@/entries';
 import { langPaths, useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
-import { AUTHOR } from '@/site';
 
 export const getStaticPaths = langPaths;
 
-const { t } = useI18n(Astro.url);
+const { lang, t } = useI18n(Astro.url);
+const entries = await getEntries('blog', lang);
 ---
 
 <Base title={t.blog} description={t.blogDescription}>
-  <header>
-    <Image
-      class="photo"
-      src={photo}
-      alt={`${t.photoOf} ${AUTHOR.name}`}
-      width={160}
-      height={160}
-      fit="cover"
-      position="top"
-      densities={[1, 2]}
-      loading="eager"
-    />
-    <div>
-      <h1>{t.iAm} {AUTHOR.name}</h1>
-      <p class="muted">{t.blogIntro}</p>
-    </div>
-  </header>
-
-  <section aria-labelledby="titulo-experiencia">
-    <h2 id="titulo-experiencia">{t.experience}</h2>
-    <p class="summary">{t.experienceSummary}</p>
-    <ExperienceList />
-  </section>
+  <h1>{t.blog}</h1>
+  <EntryList entries={entries} />
 </Base>
-
-<style>
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.5rem 2rem;
-  }
-
-  header div {
-    flex: 1 1 18rem;
-  }
-
-  .photo {
-    width: 10rem;
-    height: 10rem;
-    border: 4px solid var(--accent);
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-  }
-
-  header p {
-    margin: 0.75rem 0 0;
-    font-size: 1.2rem;
-  }
-
-  section {
-    margin-top: 3rem;
-  }
-
-  h2 {
-    margin: 0;
-    font-size: 1.6rem;
-    text-decoration: underline wavy 3px var(--accent);
-    text-decoration-skip-ink: none;
-    text-underline-offset: 0.4em;
-  }
-
-  .summary {
-    margin: 1.5rem 0 2rem;
-  }
-</style>

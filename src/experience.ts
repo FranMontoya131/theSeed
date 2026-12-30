@@ -84,3 +84,6 @@ export const EXPERIENCE: Job[] = [
     skills: ['PHP', 'Laravel'],
   },
 ];
+
+/** Mes en que empezó el primer trabajo. */
+export const CAREER_START = EXPERIENCE.map(({ start }) => start).sort()[0];

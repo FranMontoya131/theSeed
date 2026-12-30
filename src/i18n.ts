@@ -28,8 +28,13 @@ const es = {
   about: 'Sobre este sitio',
   bio: 'Documento mis proyectos: qué problema resuelven, cómo los construí y qué aprendí, incluidos los errores.',
   blogDescription: 'Notas, ideas y aprendizajes.',
-  blogIntro:
-    'Me dedico al desarrollo frontend, me encanta JavaScript. En este blog comparto notas, ideas y lo que aprendo al construir productos web.',
+  aboutMe: 'Sobre mí',
+  aboutMeDescription: 'Quién soy y resumen de mi experiencia laboral.',
+  /** Los años de experiencia van entre las dos partes. */
+  aboutMeIntro: [
+    'Me dedico al desarrollo frontend, me encanta JavaScript y tengo',
+    'años de experiencia. En este blog comparto notas, ideas y lo que aprendo al construir productos web.',
+  ],
   experience: 'Experiencia laboral',
   experienceSummary:
     'Trabajo en desarrollo web desde 2018. Empecé con PHP y Laravel, luego trabajé con sitios serverless utilizando Angular y Firebase. Actualmente trabajo con React y TypeScript.',
@@ -75,8 +80,12 @@ const en: typeof es = {
   about: 'About this site',
   bio: 'I document my projects: the problem they solve, how I built them and what I learned, mistakes included.',
   blogDescription: 'Notes, ideas and lessons learned.',
-  blogIntro:
-    'I work in frontend development and I love JavaScript. On this blog I share notes, ideas and what I learn while building web products.',
+  aboutMe: 'About me',
+  aboutMeDescription: 'Who I am and a summary of my work experience.',
+  aboutMeIntro: [
+    'I work in frontend development, I love JavaScript and I have',
+    'years of experience. On this blog I share notes, ideas and what I learn while building web products.',
+  ],
   experience: 'Work experience',
   experienceSummary:
     'I have worked in web development since 2018. I started with PHP and Laravel, then worked on serverless websites using Angular and Firebase. I currently work with React and TypeScript.',

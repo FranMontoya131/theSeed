@@ -20,6 +20,8 @@
   --border: light-dark(#c3dfeb, #0f4a66);
   --control: light-dark(#1b86a0, var(--blue));
   --accent: light-dark(var(--orange), var(--amber));
+  /* Naranja y ámbar con contraste suficiente para texto. */
+  --highlight: light-dark(color-mix(in srgb, var(--orange) 60%, var(--navy)), var(--amber));
   --action: var(--amber);
   --action-hover: var(--orange);
   --on-action: var(--navy);

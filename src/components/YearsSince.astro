@@ -1,0 +1,21 @@
+---
+import { yearsSince } from '@/dates';
+
+interface Props {
+  /** Mes en formato `AAAA-MM`. */
+  month: string;
+}
+
+const { month } = Astro.props;
+---
+
+<span data-years-since={month}>{yearsSince(month)}</span>
+
+<script>
+  // El sitio es estático: se recalcula en el navegador para no depender del último build.
+  import { yearsSince } from '@/dates';
+
+  for (const element of document.querySelectorAll<HTMLElement>('[data-years-since]')) {
+    element.textContent = String(yearsSince(element.dataset.yearsSince!));
+  }
+</script>
