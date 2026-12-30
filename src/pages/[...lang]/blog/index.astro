@@ -1,0 +1,16 @@
+---
+import EntryList from '@/components/EntryList.astro';
+import { getEntries } from '@/entries';
+import { langPaths, useI18n } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+
+export const getStaticPaths = langPaths;
+
+const { lang, t } = useI18n(Astro.url);
+const entries = await getEntries('blog', lang);
+---
+
+<Base title={t.blog} description={t.blogDescription}>
+  <h1>{t.blog}</h1>
+  <EntryList entries={entries} />
+</Base>

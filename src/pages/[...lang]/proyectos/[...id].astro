@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import { entryPaths, type LocalizedEntry } from '@/entries';
+import { useI18n } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+
+export const getStaticPaths = () => entryPaths('proyectos');
+
+type Props = LocalizedEntry<'proyectos'>;
+
+const { lang, t } = useI18n(Astro.url);
+const { entry, lang: entryLang } = Astro.props;
+const { title, description, status, tags, repo, demo } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={title} description={description}>
+  {entryLang !== lang && <p class="notice">{t.untranslated}</p>}
+  <article lang={entryLang}>
+    <h1>{title}</h1>
+    <p class="muted">
+      {t.status[status]}
+      {tags.length > 0 && ` · ${tags.join(', ')}`}
+    </p>
+    {
+      (repo || demo) && (
+        <p>
+          {demo && <a class="button primary" href={demo}>{t.demo}</a>}{' '}
+          {repo && <a class="button" href={repo}>{t.code}</a>}
+        </p>
+      )
+    }
+    <Content />
+  </article>
+</Base>

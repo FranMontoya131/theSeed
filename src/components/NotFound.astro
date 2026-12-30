@@ -1,0 +1,11 @@
+---
+import { localePath, useI18n } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+
+const { lang, t } = useI18n(Astro.url);
+---
+
+<Base title={t.notFound}>
+  <h1>{t.notFound}</h1>
+  <p>{t.notFoundText} <a href={localePath(lang, '/')}>{t.backHome}</a>.</p>
+</Base>

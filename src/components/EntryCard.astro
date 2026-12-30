@@ -1,12 +1,13 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { LocalizedEntry } from '@/entries';
+import { localePath, useI18n } from '@/i18n';
 import FormattedDate from './FormattedDate.astro';
 
-interface Props {
-  entry: CollectionEntry<'blog' | 'proyectos'>;
-}
+type Props = LocalizedEntry;
 
-const { collection, id, data } = Astro.props.entry;
+const { lang, t } = useI18n(Astro.url);
+const { entry, slug, lang: entryLang } = Astro.props;
+const { collection, data } = entry;
 ---
 
 <li>
@@ -23,12 +24,12 @@ const { collection, id, data } = Astro.props.entry;
         }
       </svg>
     </div>
-    <div class="body">
-      <h3><a href={`/${collection}/${id}/`}>{data.title}</a></h3>
+    <div class="body" lang={entryLang}>
+      <h3><a href={localePath(lang, `/${collection}/${slug}/`)}>{data.title}</a></h3>
       <p>{data.description}</p>
-      <small class="muted">
+      <small class="muted" lang={lang}>
         <FormattedDate date={data.date} />
-        {'status' in data && ` · ${data.status}`}
+        {'status' in data && ` · ${t.status[data.status]}`}
       </small>
     </div>
   </article>

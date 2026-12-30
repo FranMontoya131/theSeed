@@ -1,13 +1,14 @@
 ---
-import { SITE } from '@/site';
+import { useI18n } from '@/i18n';
 
 interface Props {
   date: Date;
 }
 
+const { lang } = useI18n(Astro.url);
 const { date } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
-  {date.toLocaleDateString(SITE.lang, { dateStyle: 'long', timeZone: 'UTC' })}
+  {date.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}
 </time>

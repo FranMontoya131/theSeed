@@ -1,7 +1,10 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { useI18n } from '@/i18n';
 import { AUTHOR } from '@/site';
+
+const { t } = useI18n(Astro.url);
 
 // Con una foto en src/assets/perfil.* se muestra la foto; sin ella, una ilustración.
 const [photo] = Object.values(
@@ -63,7 +66,7 @@ const [photo] = Object.values(
       <div class="photo">
         <Image
           src={photo}
-          alt={`Foto de ${AUTHOR.name}`}
+          alt={`${t.photoOf} ${AUTHOR.name}`}
           widths={[240, 360, 480, 720, 960]}
           sizes="(width >= 32rem) 20rem, 62vw"
           loading="eager"

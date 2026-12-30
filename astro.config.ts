@@ -1,6 +1,19 @@
+import { rename, rmdir } from 'node:fs/promises';
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
+  integrations: [
+    {
+      // Cloudflare busca `en/404.html`, pero Astro genera `en/404/index.html`.
+      name: 'english-404',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          await rename(new URL('en/404/index.html', dir), new URL('en/404.html', dir));
+          await rmdir(new URL('en/404/', dir));
+        },
+      },
+    },
+  ],
   // Agrega aquí la URL final cuando publiques el sitio:
   // site: 'https://tu-dominio.com',
   // Astro descarga la fuente al compilar y la sirve desde el propio sitio.

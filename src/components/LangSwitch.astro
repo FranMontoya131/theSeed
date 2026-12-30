@@ -1,0 +1,37 @@
+---
+import { LANGS, textsFor, translatePath, useI18n } from '@/i18n';
+
+const { lang } = useI18n(Astro.url);
+---
+
+{
+  LANGS.filter((other) => other !== lang).map((other) => (
+    <a
+      href={translatePath(Astro.url.pathname, other)}
+      hreflang={other}
+      lang={other}
+      title={textsFor(other).langName}
+      aria-label={`${other.toUpperCase()}, ${textsFor(other).langName}`}
+    >
+      {other.toUpperCase()}
+    </a>
+  ))
+}
+
+<style>
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--control);
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--surface);
+  }
+</style>

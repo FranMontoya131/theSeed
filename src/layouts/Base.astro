@@ -1,8 +1,10 @@
 ---
 import { Font } from 'astro:assets';
 import '@/styles/global.css';
+import LangSwitch from '@/components/LangSwitch.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
+import { LANGS, localePath, translatePath, useI18n } from '@/i18n';
 import { NAV, SITE } from '@/site';
 
 interface Props {
@@ -12,14 +14,17 @@ interface Props {
   wide?: boolean;
 }
 
-const { title, description = SITE.description, wide = false } = Astro.props;
+const { lang, t } = useI18n(Astro.url);
+const { title, description = t.siteDescription, wide = false } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const path = translatePath(Astro.url.pathname, 'es');
+const isNotFound = Astro.url.pathname.includes('/404');
 const isCurrent = (href: string) =>
-  href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href);
+  !isNotFound && (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -66,25 +71,37 @@ const isCurrent = (href: string) =>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={t.locale} />
+    {
+      // Los buscadores exigen URLs absolutas: se activa al definir `site` en astro.config.ts.
+      Astro.site &&
+        !isNotFound &&
+        LANGS.map((other) => (
+          <link rel="alternate" hreflang={other} href={new URL(localePath(other, path), Astro.site)} />
+        ))
+    }
   </head>
   <body>
-    <a class="skip button primary" href="#contenido">Saltar al contenido</a>
+    <a class="skip button primary" href="#contenido">{t.skip}</a>
     <header>
       <div class="container bar">
-        <a class="brand" href="/">
+        <a class="brand" href={localePath(lang, '/')}>
           <img src="/favicon.svg" alt="" width="36" height="36" />
           {SITE.name}
         </a>
-        <nav aria-label="Principal">
+        <nav aria-label={t.mainNav}>
           {
             NAV.map(({ href, label }) => (
-              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-                {label}
+              <a href={localePath(lang, href)} aria-current={isCurrent(href) ? 'page' : undefined}>
+                {t[label]}
               </a>
             ))
           }
         </nav>
-        <ThemeToggle />
+        <div class="tools">
+          <LangSwitch />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
     <main id="contenido" tabindex="-1" class:list={{ 'container reading': !wide }}>
@@ -154,6 +171,11 @@ const isCurrent = (href: string) =>
   nav a[aria-current] {
     background: var(--action);
     color: var(--on-action);
+  }
+
+  .tools {
+    display: flex;
+    gap: 0.5rem;
   }
 
   main:focus {

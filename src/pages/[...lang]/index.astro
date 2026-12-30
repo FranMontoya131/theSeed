@@ -3,21 +3,26 @@ import EntryCard from '@/components/EntryCard.astro';
 import HeroArt from '@/components/HeroArt.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import { getEntries } from '@/entries';
+import { langPaths, localePath, useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
 import { AUTHOR } from '@/site';
+
+export const getStaticPaths = langPaths;
+
+const { lang, t } = useI18n(Astro.url);
 
 const sections = [
   {
     id: 'proyectos',
-    title: 'Proyectos destacados',
-    more: 'Ver todos los proyectos',
-    entries: (await getEntries('proyectos')).slice(0, 4),
+    title: t.featuredProjects,
+    more: t.allProjects,
+    entries: (await getEntries('proyectos', lang)).slice(0, 4),
   },
   {
     id: 'blog',
-    title: 'Últimas entradas',
-    more: 'Ver todo el blog',
-    entries: (await getEntries('blog')).slice(0, 4),
+    title: t.latestPosts,
+    more: t.allPosts,
+    entries: (await getEntries('blog', lang)).slice(0, 4),
   },
 ].filter(({ entries }) => entries.length > 0);
 ---
@@ -27,12 +32,12 @@ const sections = [
     <div class="container hero-grid">
       <div>
         <h1>
-          <strong>¡Hola<span class="mark">!</span></strong> Soy {AUTHOR.name}
+          <strong>{t.hello[0]}<span class="mark">{t.hello[1]}</span></strong> {t.iAm} {AUTHOR.name}
         </h1>
-        <p class="lead">{AUTHOR.tagline}</p>
+        <p class="lead">{t.tagline}</p>
         <div class="actions">
-          <a class="button primary" href="/proyectos/">Ver proyectos</a>
-          <a class="button" href="/blog/">Leer el blog</a>
+          <a class="button primary" href={localePath(lang, '/proyectos/')}>{t.seeProjects}</a>
+          <a class="button" href={localePath(lang, '/blog/')}>{t.readBlog}</a>
         </div>
       </div>
       <HeroArt />
@@ -46,11 +51,11 @@ const sections = [
           <section aria-labelledby={`titulo-${id}`}>
             <div class="heading">
               <h2 id={`titulo-${id}`}>{title}</h2>
-              <a href={`/${id}/`}>{more}</a>
+              <a href={localePath(lang, `/${id}/`)}>{more}</a>
             </div>
             <ul>
-              {entries.map((entry) => (
-                <EntryCard entry={entry} />
+              {entries.map((item) => (
+                <EntryCard {...item} />
               ))}
             </ul>
           </section>
@@ -60,8 +65,8 @@ const sections = [
 
     <aside aria-labelledby="titulo-sobre">
       <img src="/favicon.svg" alt="" width="56" height="56" />
-      <h2 id="titulo-sobre">Sobre este sitio</h2>
-      <p class="muted">{AUTHOR.bio}</p>
+      <h2 id="titulo-sobre">{t.about}</h2>
+      <p class="muted">{t.bio}</p>
       <SocialLinks />
     </aside>
   </div>

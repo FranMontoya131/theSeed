@@ -1,13 +1,10 @@
+// Los textos traducibles están en src/i18n.ts.
 export const SITE = {
   name: 'Semillero',
-  description: 'Un blog personal y un lugar donde crecen mis proyectos.',
-  lang: 'es',
 } as const;
 
 export const AUTHOR = {
   name: 'Javi',
-  tagline: 'Construyo productos web, y aquí cuento cómo.',
-  bio: 'Documento mis proyectos: qué problema resuelven, cómo los construí y qué aprendí, incluidos los errores.',
 } as const;
 
 /** `icon` es el trazo de un SVG de 16x16 (Bootstrap Icons, licencia MIT). */
@@ -24,8 +21,9 @@ export const SOCIAL = [
   },
 ] as const;
 
+/** Rutas en español; `label` es la clave del texto en `src/i18n.ts`. */
 export const NAV = [
-  { href: '/', label: 'Inicio' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/proyectos/', label: 'Proyectos' },
+  { href: '/', label: 'home' },
+  { href: '/blog/', label: 'blog' },
+  { href: '/proyectos/', label: 'projects' },
 ] as const;

@@ -1,5 +1,8 @@
 ---
+import { useI18n } from '@/i18n';
 import { SOCIAL } from '@/site';
+
+const { t } = useI18n(Astro.url);
 ---
 
 <ul>
@@ -10,7 +13,7 @@ import { SOCIAL } from '@/site';
           href={href}
           target="_blank"
           rel="me noopener"
-          aria-label={`${label} (se abre en una pestaña nueva)`}
+          aria-label={`${label} (${t.newTab})`}
           title={label}
         >
           <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
