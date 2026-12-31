@@ -6,6 +6,7 @@ import { EDUCATION, EXPERIENCE, SKILLS } from '@/experience';
 import { localePath, useI18n } from '@/i18n';
 import { photo } from '@/photo';
 import { AUTHOR, SOCIAL } from '@/site';
+import Icon from './Icon.astro';
 
 const { lang, t } = useI18n(Astro.url);
 const projects = await getEntries('proyectos', lang);
@@ -13,6 +14,14 @@ const history = [
   { id: 'experiencia', heading: t.experience, items: EXPERIENCE },
   { id: 'educacion', heading: t.education, items: EDUCATION },
 ];
+const sectionTitle =
+  'mb-2 font-cv text-2xl leading-[1.25] font-bold tracking-[-0.02em] text-cv-ink break-inside-avoid break-after-avoid';
+const entryTitle =
+  'flex flex-wrap items-center gap-x-2 gap-y-1 font-cv text-[1.05rem] leading-[1.35] font-semibold text-cv-ink';
+const neutralTag =
+  'rounded-md bg-cv-tag px-2 py-[0.2rem] font-cv-mono text-[0.7rem] leading-[1.2] font-medium text-cv-soft';
+const contactButton =
+  'grid size-8 place-items-center rounded-md border border-cv-control text-cv-soft hover:border-cv-control-hover hover:bg-cv-hover';
 /** En papel se lee la dirección completa, sin el protocolo. */
 const printLinks = [
   { href: `mailto:${AUTHOR.email}`, text: AUTHOR.email },
@@ -20,30 +29,39 @@ const printLinks = [
 ];
 ---
 
-<main>
-  <header>
-    <div class="intro">
-      <h1>{AUTHOR.name}</h1>
+{/* Al imprimir se usan bloques normales: los navegadores paginan mal dentro de una cuadrícula. */}
+<main class="mx-auto grid max-w-[700px] gap-[2.375rem] px-6 pt-16 pb-20 *:min-w-0 print:block print:max-w-none print:p-0 print:leading-[1.45]">
+  <header class="flex break-inside-avoid flex-col-reverse items-center justify-between gap-5 sm:flex-row">
+    <div class="grid w-full gap-2 sm:w-auto sm:max-w-120 print:max-w-none print:flex-1">
+      <h1 class="font-cv text-[2rem] leading-[1.15] font-bold tracking-tight text-cv-ink">
+        {AUTHOR.name}
+      </h1>
       <p>{t.tagline}</p>
-      <p class="location">
-        <svg class="line" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+      <p class="flex items-center gap-[0.35rem] text-[0.825rem]">
+        <Icon size={14}>
           <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"></path>
           <circle cx="12" cy="9.5" r="2.5"></circle>
-        </svg>
+        </Icon>
         {AUTHOR.location}
       </p>
-      <ul class="contact no-print" role="list">
+      <ul class="no-print mt-1 flex gap-2" role="list">
         <li>
-          <a href={`mailto:${AUTHOR.email}`} aria-label={t.email} title={t.email}>
-            <svg class="line" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <a
+            class={contactButton}
+            href={`mailto:${AUTHOR.email}`}
+            aria-label={t.email}
+            title={t.email}
+          >
+            <Icon size={16}>
               <rect x="3" y="5" width="18" height="14" rx="2"></rect>
               <path d="m3.5 7.5 8.5 6 8.5-6"></path>
-            </svg>
+            </Icon>
           </a>
         </li>
         {SOCIAL.map(({ label, href, icon }) => (
           <li>
             <a
+              class={contactButton}
               href={href}
               target="_blank"
               rel="me noopener"
@@ -63,7 +81,7 @@ const printLinks = [
           </li>
         ))}
       </ul>
-      <p class="print-only print-contact">
+      <p class="print-only text-xs leading-[1.45]">
         {printLinks.map(({ href, text }, index) => (
           <>
             {index > 0 && ' • '}
@@ -74,6 +92,7 @@ const printLinks = [
     </div>
     {photo && (
       <Image
+        class="size-[128px] flex-none rounded-2xl object-cover object-top"
         src={photo}
         alt={`${t.photoOf} ${AUTHOR.name}`}
         width={128}
@@ -86,26 +105,33 @@ const printLinks = [
     )}
   </header>
 
-  <section aria-labelledby="titulo-sobre-mi">
-    <h2 id="titulo-sobre-mi">{t.aboutMe}</h2>
+  <section class="print:mt-6" aria-labelledby="titulo-sobre-mi">
+    <h2 class={sectionTitle} id="titulo-sobre-mi">
+      {t.aboutMe}
+    </h2>
     <p>{t.aboutMeIntro}</p>
   </section>
 
   {history.map(({ id, heading, items }) => (
-    <section aria-labelledby={`titulo-${id}`}>
-      <h2 id={`titulo-${id}`}>{heading}</h2>
-      <div class="entries">
+    <section class="print:mt-6" aria-labelledby={`titulo-${id}`}>
+      <h2 class={sectionTitle} id={`titulo-${id}`}>
+        {heading}
+      </h2>
+      <div class="grid gap-7 print:block print:space-y-4">
         {items.map(({ title, organization, start, end, type, remote, summary }) => (
-          <article>
-            <div class="entry-heading">
+          <article class="break-inside-avoid">
+            {/* Con poco ancho, las fechas pasan debajo del cargo. */}
+            <div class="mb-3 flex items-start justify-between gap-x-4 gap-y-2 max-[30rem]:flex-col print:mb-[0.35rem]">
               <div>
-                <h3>
+                <h3 class={entryTitle}>
                   {organization}
-                  {remote && <span class="tag">{t.remote}</span>}
+                  {remote && <span class={neutralTag}>{t.remote}</span>}
                 </h3>
-                <p class="subtitle">{[title[lang], type && t[type]].filter(Boolean).join(' · ')}</p>
+                <p class="font-cv text-[0.95rem] leading-[1.4] text-cv-soft">
+                  {[title[lang], type && t[type]].filter(Boolean).join(' · ')}
+                </p>
               </div>
-              <p class="dates">
+              <p class="text-[0.825rem] leading-[1.42rem] whitespace-nowrap text-cv-subtle">
                 <time datetime={start}>{formatMonth(start, lang)}</time>
                 {' – '}
                 {end ? <time datetime={end}>{formatMonth(end, lang)}</time> : t.present}
@@ -119,25 +145,38 @@ const printLinks = [
   ))}
 
   {projects.length > 0 && (
-    <section aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos">{t.projects}</h2>
-      <div class="projects">
+    <section class="print:mt-6" aria-labelledby="titulo-proyectos">
+      <h2 class={sectionTitle} id="titulo-proyectos">
+        {t.projects}
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         {projects.map(({ entry: { data }, slug, lang: entryLang }) => (
-          <article class="project" lang={entryLang}>
+          <article
+            class="flex break-inside-avoid flex-col justify-between gap-3 rounded-lg border border-cv-card p-4"
+            lang={entryLang}
+          >
             <div>
-              <h3>
-                <a href={data.demo ?? data.repo ?? localePath(lang, `/proyectos/${slug}/`)}>
+              <h3 class={entryTitle}>
+                <a
+                  class="hover:underline hover:decoration-1 hover:underline-offset-[0.2em]"
+                  href={data.demo ?? data.repo ?? localePath(lang, `/proyectos/${slug}/`)}
+                >
                   {data.title}
                 </a>
                 {data.status === 'en progreso' && (
-                  <span class="active" role="img" aria-label={t.status[data.status]} lang={lang} />
+                  <span
+                    class="size-1.5 rounded-full bg-cv-active"
+                    role="img"
+                    aria-label={t.status[data.status]}
+                    lang={lang}
+                  />
                 )}
               </h3>
-              <p>{data.description}</p>
+              <p class="mt-[0.35rem] text-[0.8rem]">{data.description}</p>
             </div>
-            <ul class="tags" role="list">
+            <ul class="flex flex-wrap gap-[0.35rem]" role="list">
               {data.tags.map((tag) => (
-                <li class="tag">{tag}</li>
+                <li class={neutralTag}>{tag}</li>
               ))}
             </ul>
           </article>
@@ -146,299 +185,16 @@ const printLinks = [
     </section>
   )}
 
-  <section aria-labelledby="titulo-aptitudes">
-    <h2 id="titulo-aptitudes">{t.skills}</h2>
-    <ul class="tags skills" role="list">
+  <section class="print:mt-6" aria-labelledby="titulo-aptitudes">
+    <h2 class={sectionTitle} id="titulo-aptitudes">
+      {t.skills}
+    </h2>
+    <ul class="flex break-inside-avoid flex-wrap gap-2" role="list">
       {Object.keys(SKILLS).map((skill) => (
-        <li class="tag dark">{skill === 'Desarrollo ágil' ? t.agile : skill}</li>
+        <li class="rounded-md bg-cv-soft px-[0.6rem] py-1 text-xs leading-[1.2] font-medium text-white">
+          {skill === 'Desarrollo ágil' ? t.agile : skill}
+        </li>
       ))}
     </ul>
   </section>
 </main>
-
-<style>
-  main {
-    display: grid;
-    gap: 2.375rem;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 4rem 1.5rem 5rem;
-  }
-
-  main > * {
-    min-width: 0;
-  }
-
-  h1,
-  h2,
-  h3,
-  p,
-  ul {
-    margin: 0;
-  }
-
-  ul {
-    padding: 0;
-    list-style: none;
-  }
-
-  h1,
-  h2,
-  h3,
-  .subtitle {
-    font-family: var(--cv-heading);
-  }
-
-  h1,
-  h2,
-  h3 {
-    color: var(--cv-primary);
-  }
-
-  h1 {
-    font-size: 2rem;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-  }
-
-  h2 {
-    margin-bottom: 0.5rem;
-    font-size: 1.5rem;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-
-  h3 {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.5rem;
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  a {
-    color: inherit;
-  }
-
-  .line {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-  }
-
-  header img {
-    flex: none;
-    width: 128px;
-    height: 128px;
-    border-radius: 16px;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  .intro {
-    display: grid;
-    gap: 0.5rem;
-    max-width: 30rem;
-  }
-
-  .location {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.825rem;
-  }
-
-  .contact {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-  }
-
-  .contact a {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--cv-border-interactive);
-    border-radius: 6px;
-    color: var(--cv-secondary);
-  }
-
-  .contact a:hover {
-    border-color: var(--cv-border-hover);
-    background: var(--cv-hover);
-  }
-
-  .print-contact {
-    font-size: 0.75rem;
-  }
-
-  .print-contact a {
-    text-decoration: none;
-  }
-
-  .entries {
-    display: grid;
-    gap: 1.75rem;
-  }
-
-  .entry-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .subtitle {
-    color: var(--cv-secondary);
-    font-size: 0.95rem;
-    line-height: 1.4;
-  }
-
-  .dates {
-    color: var(--cv-subtle);
-    font-size: 0.825rem;
-    /* Igual que el renglón de h3, para que queden alineados. */
-    line-height: 1.42rem;
-    white-space: nowrap;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .skills {
-    gap: 0.5rem;
-  }
-
-  .tag {
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
-    background: var(--cv-tag);
-    color: var(--cv-secondary);
-    font: 500 0.7rem/1.2 var(--cv-body);
-  }
-
-  .tag.dark {
-    padding: 0.25rem 0.6rem;
-    background: var(--cv-tag-dark);
-    color: #fff;
-    font-size: 0.75rem;
-  }
-
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-
-  .project {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 1rem;
-    border: 1px solid var(--cv-border-card);
-    border-radius: 8px;
-  }
-
-  .project p {
-    margin-top: 0.35rem;
-    font-size: 0.8rem;
-  }
-
-  .project a {
-    text-decoration: none;
-  }
-
-  .project a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  .active {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--cv-active);
-  }
-
-  @media screen and (width < 40rem) {
-    header {
-      flex-direction: column-reverse;
-    }
-
-    .intro {
-      width: 100%;
-      max-width: none;
-    }
-
-    .projects {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Con poco ancho, las fechas pasan debajo del cargo. */
-  @media screen and (width < 30rem) {
-    .entry-heading {
-      flex-direction: column;
-    }
-  }
-
-  @media print {
-    main {
-      display: block;
-      max-width: none;
-      padding: 0;
-      line-height: 1.45;
-    }
-
-    .intro {
-      flex: 1;
-      max-width: none;
-    }
-
-    .entry-heading {
-      margin-bottom: 0.35rem;
-    }
-
-    /* Bloques normales: los navegadores paginan mal dentro de una cuadrícula. */
-    section {
-      margin-top: 1.5rem;
-    }
-
-    .entries {
-      display: block;
-    }
-
-    .entries article + article {
-      margin-top: 1rem;
-    }
-
-    header,
-    article,
-    .skills {
-      break-inside: avoid;
-    }
-
-    h2 {
-      break-after: avoid;
-      break-inside: avoid;
-    }
-  }
-</style>

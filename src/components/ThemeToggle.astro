@@ -1,11 +1,15 @@
 ---
 import { useI18n } from '@/i18n';
+import Icon from './Icon.astro';
+import Switch from './Switch.astro';
 
 const { t } = useI18n(Astro.url);
 ---
 
-<button
-  class="switch"
+{/* `dark:` depende del tema, que ya está definido antes de pintar la página. */}
+<Switch
+  as="button"
+  thumb="dark:translate-x-full"
   type="button"
   role="switch"
   data-theme-toggle
@@ -14,14 +18,14 @@ const { t } = useI18n(Astro.url);
   title={t.changeTheme}
   hidden
 >
-  <svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+  <Icon size={16} class="relative text-white transition-colors dark:text-muted">
     <circle cx="12" cy="12" r="4"></circle>
     <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-  </svg>
-  <svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+  </Icon>
+  <Icon size={16} class="relative transition-colors dark:text-white">
     <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
-  </svg>
-</button>
+  </Icon>
+</Switch>
 
 <script>
   const root = document.documentElement;
@@ -35,23 +39,3 @@ const { t } = useI18n(Astro.url);
     button.hidden = false;
   }
 </script>
-
-<style>
-  svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* El estado visual depende del tema, que ya está definido antes de pintar la página. */
-  :global([data-theme='dark']) button::before {
-    translate: 100%;
-  }
-
-  :global([data-theme='light']) .sun,
-  :global([data-theme='dark']) .moon {
-    color: var(--on-action);
-  }
-</style>

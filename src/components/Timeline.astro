@@ -2,6 +2,7 @@
 import { formatMonth } from '@/dates';
 import { SKILLS, type Milestone } from '@/experience';
 import { useI18n } from '@/i18n';
+import Tag from './Tag.astro';
 
 interface Props {
   items: Milestone[];
@@ -11,13 +12,19 @@ const { lang, t } = useI18n(Astro.url);
 const { items } = Astro.props;
 ---
 
-<ol role="list">
+<ol class="grid gap-5" role="list">
   {items.map(({ title, organization, start, end, type, location, remote, summary, skills }) => (
-    <li class:list={['card', 'reveal', { current: !end }]}>
-      <h3>{title[lang]}</h3>
-      <p class="organization">{[organization, type && t[type]].filter(Boolean).join(' · ')}</p>
-      <p class="muted meta">
-        <span class="period">
+    <li class="card reveal p-card">
+      <h3 class="heading text-subtitle font-semibold">{title[lang]}</h3>
+      <p class="mt-1 font-medium text-link">
+        {[organization, type && t[type]].filter(Boolean).join(' · ')}
+      </p>
+      <p class="mt-2 font-mono text-[0.8rem] text-muted">
+        <span class="font-semibold text-cyan">
+          {/* Punto de estado en el trabajo actual. */}
+          {!end && (
+            <span class="mr-[0.6rem] inline-block size-2 rounded-full bg-online ring-4 ring-online-glow motion-safe:animate-ping-ring" />
+          )}
           <time datetime={start}>{formatMonth(start, lang)}</time>
           {' – '}
           {end ? <time datetime={end}>{formatMonth(end, lang)}</time> : t.present}
@@ -25,114 +32,12 @@ const { items } = Astro.props;
         {location && ` · ${location}`}
         {remote && ` · ${t.remote}`}
       </p>
-      <p>{summary[lang]}</p>
-      <ul role="list" aria-label={t.skills}>
+      <p class="mt-4 mb-5">{summary[lang]}</p>
+      <ul class="flex flex-wrap gap-2" role="list" aria-label={t.skills}>
         {skills.map((skill) => (
-          <li class={SKILLS[skill]}>{skill === 'Desarrollo ágil' ? t.agile : skill}</li>
+          <Tag tone={SKILLS[skill]}>{skill === 'Desarrollo ágil' ? t.agile : skill}</Tag>
         ))}
       </ul>
     </li>
   ))}
 </ol>
-
-<style>
-  ol,
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  ol {
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  ol > li {
-    padding: var(--card-padding);
-  }
-
-  h3 {
-    margin: 0;
-  }
-
-  p {
-    margin: 1rem 0 1.25rem;
-  }
-
-  .organization {
-    margin: 0.25rem 0 0;
-    color: var(--link);
-    font-weight: 500;
-  }
-
-  .meta {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-  }
-
-  .period {
-    color: var(--cyan);
-    font-weight: 600;
-  }
-
-  /* Punto de estado en el trabajo actual. */
-  .current .period::before {
-    display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-right: 0.6rem;
-    border-radius: 50%;
-    background: var(--online);
-    box-shadow: 0 0 0 4px var(--online-glow);
-    content: '';
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  ul li {
-    padding: 0.2rem 0.75rem;
-    border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--tone) 12%, transparent);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-  }
-
-  .language {
-    --tone: var(--link);
-  }
-
-  .interface {
-    --tone: var(--cyan);
-  }
-
-  .server {
-    --tone: var(--pink);
-  }
-
-  .method {
-    --tone: var(--muted);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .current .period::before {
-      animation: pulse 2s ease-out infinite;
-    }
-  }
-
-  @keyframes pulse {
-    from {
-      box-shadow: 0 0 0 0 var(--online-glow);
-    }
-
-    to {
-      box-shadow: 0 0 0 9px transparent;
-    }
-  }
-</style>

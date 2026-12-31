@@ -1,0 +1,19 @@
+---
+/** Burbuja de una tecnología o aptitud. */
+interface Props {
+  tone?: keyof typeof tones;
+}
+
+const tones = {
+  language: 'border-link/45 bg-link/12',
+  interface: 'border-cyan/45 bg-cyan/12',
+  server: 'border-pink/45 bg-pink/12',
+  method: 'border-muted/45 bg-muted/12',
+};
+
+const { tone = 'language' } = Astro.props;
+---
+
+<li class:list={['rounded-full border px-3 py-[0.2rem] font-mono text-[0.8rem]', tones[tone]]}>
+  <slot />
+</li>

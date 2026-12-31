@@ -4,166 +4,101 @@ import { photo } from '@/photo';
 import ProfilePhoto from './ProfilePhoto.astro';
 ---
 
-<div class="art">
-  <svg viewBox="0 0 480 360" aria-hidden="true">
+{/* El degradado es un halo tenue detrás de la foto. */}
+<div class="relative mx-auto w-full max-w-lg before:absolute before:inset-0 before:bg-halo">
+  {/* Los iconos flotan por encima de la foto. */}
+  <svg class="relative z-1 block h-auto w-full" viewBox="0 0 480 360" aria-hidden="true">
     {!photo && (
       <>
         <path
-          class="blob"
+          class="fill-elevated opacity-50"
           d="M70 90C130 10 330 0 410 90s50 220-70 240S70 330 40 250s-10-110 30-160Z"
         ></path>
 
-        <g class="line sprout">
+        <g class="fill-none stroke-ink stroke-4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M240 172V92"></path>
-          <path class="leaf" d="M240 122c0-32-20-50-54-50 0 32 20 50 54 50Z"></path>
-          <path class="leaf warm" d="M240 100c0-32 20-50 54-50 0 32-20 50-54 50Z"></path>
+          <path class="fill-action" d="M240 122c0-32-20-50-54-50 0 32 20 50 54 50Z"></path>
+          <path class="fill-cyan" d="M240 100c0-32 20-50 54-50 0 32-20 50-54 50Z"></path>
         </g>
 
-        <rect class="window" x="110" y="170" width="260" height="150" rx="14"></rect>
-        <g class="dots">
+        <rect
+          class="fill-surface stroke-control stroke-2"
+          x="110"
+          y="170"
+          width="260"
+          height="150"
+          rx="14"
+        ></rect>
+        <g class="fill-muted">
           <circle cx="132" cy="190" r="5"></circle>
           <circle cx="150" cy="190" r="5"></circle>
           <circle cx="168" cy="190" r="5"></circle>
         </g>
-        <g class="code">
-          <path class="c1" d="M134 220h44"></path>
-          <path class="c2" d="M190 220h84"></path>
-          <path class="c3" d="M154 244h64"></path>
-          <path class="c1" d="M230 244h100"></path>
-          <path class="c2" d="M154 268h36"></path>
-          <path class="c3" d="M202 268h72"></path>
-          <path class="c1" d="M134 292h28"></path>
+        <g class="fill-none stroke-8" stroke-linecap="round">
+          <path class="stroke-link" d="M134 220h44"></path>
+          <path class="stroke-pink" d="M190 220h84"></path>
+          <path class="stroke-cyan" d="M154 244h64"></path>
+          <path class="stroke-link" d="M230 244h100"></path>
+          <path class="stroke-pink" d="M154 268h36"></path>
+          <path class="stroke-cyan" d="M202 268h72"></path>
+          <path class="stroke-link" d="M134 292h28"></path>
         </g>
       </>
     )}
 
-    <g class="float">
-      <rect class="tile" x="36" y="130" width="64" height="64" rx="16"></rect>
-      <path class="line" d="m60 150-10 12 10 12M76 150l10 12-10 12"></path>
+    <g class="motion-safe:animate-float">
+      <rect
+        class="fill-surface stroke-control stroke-2"
+        x="36"
+        y="130"
+        width="64"
+        height="64"
+        rx="16"
+      ></rect>
+      <path
+        class="fill-none stroke-ink stroke-4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m60 150-10 12 10 12M76 150l10 12-10 12"
+      ></path>
     </g>
-    <g class="float late">
-      <rect class="tile" x="372" y="96" width="64" height="64" rx="16"></rect>
-      <path class="line" d="M388 114v28c0 9 32 9 32 0v-28M388 128c0 9 32 9 32 0"></path>
-      <ellipse class="line top" cx="404" cy="114" rx="16" ry="6"></ellipse>
+    <g class="motion-safe:animate-float [animation-delay:-2s]">
+      <rect
+        class="fill-surface stroke-control stroke-2"
+        x="372"
+        y="96"
+        width="64"
+        height="64"
+        rx="16"
+      ></rect>
+      <path
+        class="fill-none stroke-ink stroke-4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M388 114v28c0 9 32 9 32 0v-28M388 128c0 9 32 9 32 0"
+      ></path>
+      <ellipse class="fill-cyan stroke-ink stroke-4" cx="404" cy="114" rx="16" ry="6"></ellipse>
     </g>
-    <g class="float later">
-      <rect class="tile" x="388" y="226" width="64" height="64" rx="16"></rect>
-      <path class="line" d="m406 248 10 10-10 10M422 270h14"></path>
+    <g class="motion-safe:animate-float [animation-delay:-3.5s]">
+      <rect
+        class="fill-surface stroke-control stroke-2"
+        x="388"
+        y="226"
+        width="64"
+        height="64"
+        rx="16"
+      ></rect>
+      <path
+        class="fill-none stroke-ink stroke-4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m406 248 10 10-10 10M422 270h14"
+      ></path>
     </g>
   </svg>
   {photo && (
-    <div class="photo">
+    <div class="absolute inset-0 m-auto aspect-square w-[62%]">
       <ProfilePhoto photo={photo} sizes="(width >= 32rem) 20rem, 62vw" />
     </div>
   )}
 </div>
-
-<style>
-  .art {
-    position: relative;
-    width: 100%;
-    max-width: 32rem;
-    margin-inline: auto;
-  }
-
-  /* Los iconos flotan por encima de la foto. */
-  svg {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Halo tenue detrás de la foto. */
-  .art::before {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(closest-side, rgb(124 58 237 / 0.28), transparent);
-    content: '';
-  }
-
-  .photo {
-    position: absolute;
-    inset: 0;
-    width: 62%;
-    aspect-ratio: 1;
-    margin: auto;
-  }
-
-  .blob {
-    fill: var(--elevated);
-    opacity: 0.5;
-  }
-
-  .window {
-    fill: var(--surface);
-    stroke: var(--control);
-    stroke-width: 2;
-  }
-
-  .dots {
-    fill: var(--muted);
-  }
-
-  .code {
-    fill: none;
-    stroke-width: 8;
-    stroke-linecap: round;
-  }
-
-  .c1 {
-    stroke: var(--link);
-  }
-
-  .c2 {
-    stroke: var(--pink);
-  }
-
-  .c3 {
-    stroke: var(--cyan);
-  }
-
-  .line {
-    fill: none;
-    stroke: var(--text);
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .leaf {
-    fill: var(--action);
-  }
-
-  .warm,
-  .top {
-    fill: var(--cyan);
-  }
-
-  .tile {
-    fill: var(--surface);
-    stroke: var(--control);
-    stroke-width: 2;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .float {
-      animation: float 5s ease-in-out infinite alternate;
-    }
-
-    .late {
-      animation-delay: -2s;
-    }
-
-    .later {
-      animation-delay: -3.5s;
-    }
-  }
-
-  @keyframes float {
-    to {
-      transform: translateY(-10px);
-    }
-  }
-</style>

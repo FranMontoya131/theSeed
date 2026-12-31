@@ -17,10 +17,12 @@ const { Content } = await render(entry);
 ---
 
 <Base title={title} description={description}>
-  {entryLang !== lang && <p class="notice">{t.untranslated}</p>}
+  {entryLang !== lang && (
+    <p class="rounded-box border border-active bg-surface px-5 py-4">{t.untranslated}</p>
+  )}
   <article lang={entryLang}>
     <h1>{title}</h1>
-    <p class="muted">
+    <p class="text-muted">
       <FormattedDate date={date} />
       {tags.length > 0 && ` · ${tags.join(', ')}`}
     </p>

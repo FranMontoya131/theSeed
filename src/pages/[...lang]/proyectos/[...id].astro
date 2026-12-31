@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import Button from '@/components/Button.astro';
 import { entryPaths, type LocalizedEntry } from '@/entries';
 import { useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
@@ -15,24 +16,26 @@ const { Content } = await render(entry);
 ---
 
 <Base title={title} description={description}>
-  {entryLang !== lang && <p class="notice">{t.untranslated}</p>}
+  {entryLang !== lang && (
+    <p class="rounded-box border border-active bg-surface px-5 py-4">{t.untranslated}</p>
+  )}
   <article lang={entryLang}>
     <h1>{title}</h1>
-    <p class="muted">
+    <p class="text-muted">
       {t.status[status]}
       {tags.length > 0 && ` · ${tags.join(', ')}`}
     </p>
     {(repo || demo) && (
       <p>
         {demo && (
-          <a class="button primary" href={demo}>
+          <Button variant="primary" class="text-white no-underline" href={demo}>
             {t.demo}
-          </a>
+          </Button>
         )}{' '}
         {repo && (
-          <a class="button" href={repo}>
+          <Button class="no-underline" href={repo}>
             {t.code}
-          </a>
+          </Button>
         )}
       </p>
     )}

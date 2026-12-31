@@ -1,289 +1,230 @@
+@import 'tailwindcss';
+
+/* El tema se elige con el interruptor del menú, no con la preferencia del sistema. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
  * Sistema "Tech-Human Bento": oscuro por defecto, con una variante clara derivada.
- * Los componentes usan estos tokens semánticos, nunca colores sueltos.
- * El violeta de acción no tiene contraste para texto sobre fondo oscuro: usa --link.
+ * Cada color trae sus dos versiones con light-dark(), así que casi nunca hace falta `dark:`.
+ * El violeta de acción no tiene contraste para texto sobre fondo oscuro: usa `link`.
  */
-:root {
-  /* Alto aproximado del encabezado flotante; en móvil el menú ocupa una segunda fila. */
-  --header-height: 5rem;
-  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+@theme {
+  --breakpoint-nav: 52rem;
+  --breakpoint-wide: 60rem;
 
-  color-scheme: dark;
-  --bg: light-dark(#f8f9fa, #0a0a0f);
-  --surface: light-dark(#ffffff, #13131a);
-  --elevated: light-dark(#eceef3, #1e1e2a);
-  --glass: light-dark(rgb(255 255 255 / 0.8), rgb(19 19 26 / 0.72));
-  --text: light-dark(#0f172a, #f8fafc);
-  --muted: light-dark(#475569, #94a3b8);
-  --link: light-dark(#6d28d9, #a78bfa);
-  --border: light-dark(rgb(15 23 42 / 0.1), rgb(255 255 255 / 0.08));
-  --control: light-dark(rgb(15 23 42 / 0.2), rgb(255 255 255 / 0.14));
-  --active: rgb(124 58 237 / 0.55);
-  --action: #7c3aed;
-  --action-hover: #6d28d9;
-  --on-action: #ffffff;
-  --cyan: light-dark(#0e7490, #06b6d4);
-  --pink: light-dark(#db2777, #ec4899);
-  --online: #22c55e;
-  --online-glow: rgb(34 197 94 / 0.35);
+  --color-canvas: light-dark(#f8f9fa, #0a0a0f);
+  --color-surface: light-dark(#ffffff, #13131a);
+  --color-elevated: light-dark(#eceef3, #1e1e2a);
+  --color-glass: light-dark(rgb(255 255 255 / 0.8), rgb(19 19 26 / 0.72));
+  --color-ink: light-dark(#0f172a, #f8fafc);
+  --color-muted: light-dark(#475569, #94a3b8);
+  --color-link: light-dark(#6d28d9, #a78bfa);
+  --color-line: light-dark(rgb(15 23 42 / 0.1), rgb(255 255 255 / 0.08));
+  --color-control: light-dark(rgb(15 23 42 / 0.2), rgb(255 255 255 / 0.14));
+  --color-active: rgb(124 58 237 / 0.55);
+  --color-action: #7c3aed;
+  --color-action-hover: #6d28d9;
+  --color-cyan: light-dark(#0e7490, #06b6d4);
+  --color-pink: light-dark(#db2777, #ec4899);
+  --color-online: #22c55e;
+  --color-online-glow: rgb(34 197 94 / 0.35);
 
-  --gradient-text: linear-gradient(
+  /* Paleta del CV: siempre clara y monocroma. */
+  --color-cv-ink: #111111;
+  --color-cv-soft: #444444;
+  --color-cv-muted: #666666;
+  --color-cv-subtle: #777777;
+  --color-cv-tag: #eeeeee;
+  --color-cv-hover: #f3f4f6;
+  --color-cv-bar: #fdfdfd;
+  --color-cv-line: #eeeeee;
+  --color-cv-card: #f2f2f2;
+  --color-cv-control: #e5e7eb;
+  --color-cv-control-hover: #cccccc;
+  --color-cv-active: #00bc46;
+
+  --background-image-brand: linear-gradient(
     90deg,
-    var(--pink),
+    light-dark(#db2777, #ec4899),
     light-dark(#7c3aed, #8b5cf6) 50%,
     light-dark(#0891b2, #06b6d4)
   );
-  --gradient-mockup: linear-gradient(135deg, #6366f1, #ec4899 50%, #06b6d4);
-  --card-glow: radial-gradient(circle at top right, rgb(124 58 237 / 0.15), transparent 60%);
+  --background-image-mockup: linear-gradient(135deg, #6366f1, #ec4899 50%, #06b6d4);
+  --background-image-glow: radial-gradient(
+    circle at top right,
+    rgb(124 58 237 / 0.15),
+    transparent 60%
+  );
+  --background-image-halo: radial-gradient(closest-side, rgb(124 58 237 / 0.28), transparent);
+  --background-image-dots: radial-gradient(
+    circle,
+    light-dark(#0f172a, #f8fafc) 1px,
+    transparent 1.5px
+  );
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-pill: 9999px;
+  --font-cv: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-cv-mono: Menlo, Monaco, 'Lucida Console', 'Courier New', monospace;
+
+  --text-hero: clamp(2.5rem, 5vw, 4.5rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.03em;
+  --text-title: clamp(1.875rem, 3.5vw, 3rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.025em;
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: 1.3;
+  --text-subtitle--letter-spacing: -0.015em;
+
+  --spacing-section: clamp(5rem, 10vw, 8rem);
+  --spacing-card: clamp(1.5rem, 2.5vw, 2rem);
+
+  --radius-box: 14px;
+  --radius-card: 20px;
+  --radius-photo: 28px;
 
   --shadow-card: 0 8px 30px light-dark(rgb(15 23 42 / 0.06), rgb(0 0 0 / 0.35));
   --shadow-nav: 0 10px 40px -10px light-dark(rgb(15 23 42 / 0.18), rgb(0 0 0 / 0.6));
   --shadow-accent: 0 0 28px rgb(124 58 237 / 0.35);
   --shadow-frame: 0 24px 60px -12px rgb(0 0 0 / 0.65);
+  --shadow-modal: 0 16px 48px rgb(0 0 0 / 0.14);
 
-  --section-gap: clamp(5rem, 10vw, 8rem);
-  --card-padding: clamp(1.5rem, 2.5vw, 2rem);
-  --ease: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 280ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-float: float 5s ease-in-out infinite alternate;
+  --animate-ping-ring: ping-ring 2s ease-out infinite;
+
+  @keyframes float {
+    to {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes ping-ring {
+    from {
+      box-shadow: 0 0 0 0 var(--color-online-glow);
+    }
+
+    to {
+      box-shadow: 0 0 0 9px transparent;
+    }
+  }
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
+/* Astro define estas variables al cargar las fuentes (astro.config.ts). */
+@theme inline {
+  --font-display: var(--astro-font-display);
+  --font-body: var(--astro-font-body);
+  --font-mono: var(--astro-font-mono);
 }
 
-@media (width < 52rem) {
+@layer base {
   :root {
+    /* Alto aproximado del encabezado flotante; en móvil el menú ocupa una segunda fila. */
     --header-height: 8.25rem;
+    --focus-color: var(--color-link);
+    color-scheme: dark;
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+
+    @variant nav {
+      --header-height: 5rem;
+    }
+
+    @variant motion-safe {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-action text-white;
+  }
+
+  @page {
+    size: auto;
+    margin: 12mm;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root {
-    scroll-behavior: smooth;
+/* Texto que viene de Markdown, donde no se pueden escribir clases. */
+@layer components {
+  .prose {
+    :where(h1, h2, h3) {
+      @apply mt-[0.83em] mb-[0.83em] heading;
+    }
+
+    :where(h1) {
+      @apply text-title;
+    }
+
+    :where(h2) {
+      @apply text-2xl leading-[1.15] tracking-[-0.025em];
+    }
+
+    :where(h3) {
+      @apply text-subtitle font-semibold;
+    }
+
+    :where(p, ul, ol, pre, blockquote) {
+      @apply my-4;
+    }
+
+    :where(ul) {
+      @apply list-disc pl-10;
+    }
+
+    :where(ol) {
+      @apply list-decimal pl-10;
+    }
+
+    :where(a) {
+      @apply text-link underline underline-offset-[0.2em] hover:decoration-2;
+    }
+
+    :where(pre) {
+      @apply overflow-x-auto rounded-box border border-line p-5;
+    }
+
+    :where(code) {
+      @apply font-mono;
+    }
+
+    :where(:not(pre) > code) {
+      @apply rounded-lg bg-elevated px-[0.35em] py-[0.1em] text-[0.9em];
+    }
+
+    :where(blockquote) {
+      @apply border-l-2 border-action pl-5 text-muted;
+    }
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@utility wrapper {
+  @apply mx-auto w-full max-w-[1200px] px-[clamp(1.25rem,4vw,2.5rem)];
 }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-  color: var(--text);
-  font: 1rem/1.6 var(--font-body);
-}
-
-main {
-  flex: 1;
-}
-
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-}
-
-/* Ancho cómodo para leer textos largos. */
-.reading {
-  max-width: 48rem;
-  padding-block: 3rem 5rem;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
+@utility heading {
+  @apply font-display font-bold text-balance;
   word-spacing: 0.06em;
-  text-wrap: balance;
-}
-
-h1,
-h2 {
-  font-size: clamp(1.875rem, 3.5vw, 3rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-
-h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
-article h2 {
-  font-size: 1.5rem;
-}
-
-a {
-  color: var(--link);
-  text-underline-offset: 0.2em;
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
-}
-
-::selection {
-  background: var(--action);
-  color: var(--on-action);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-pre {
-  overflow-x: auto;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-}
-
-code {
-  font-family: var(--font-mono);
-}
-
-.notice {
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--active);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-:not(pre) > code {
-  padding: 0.1em 0.35em;
-  border-radius: var(--radius-sm);
-  background: var(--elevated);
-  font-size: 0.9em;
-}
-
-blockquote {
-  margin-inline: 0;
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--action);
-  color: var(--muted);
-}
-
-.button {
-  display: inline-block;
-  padding: 0.75rem 1.6rem;
-  border: 1px solid var(--control);
-  border-radius: var(--radius-pill);
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color var(--ease),
-    border-color var(--ease);
-}
-
-.button:hover {
-  border-color: var(--active);
-  background: var(--elevated);
-}
-
-.button.primary {
-  border-color: transparent;
-  background: var(--action);
-  box-shadow: var(--shadow-accent);
-  color: var(--on-action);
-}
-
-.button.primary:hover {
-  background: var(--action-hover);
-}
-
-/* Interruptor de dos opciones; la pastilla marca la activa y `.on` la mueve a la segunda. */
-.switch {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  width: 4.25rem;
-  height: 2.25rem;
-  padding: 3px;
-  border: 1px solid var(--control);
-  border-radius: var(--radius-pill);
-  background: var(--elevated);
-  color: var(--muted);
-  cursor: pointer;
-  transition: border-color var(--ease);
-}
-
-.switch[hidden] {
-  display: none;
-}
-
-.switch:hover {
-  border-color: var(--active);
-}
-
-.switch::before {
-  position: absolute;
-  inset: 3px 50% 3px 3px;
-  border-radius: var(--radius-pill);
-  background: var(--action);
-  transition: translate var(--ease);
-  content: '';
-}
-
-.switch.on::before {
-  translate: 100%;
-}
-
-.switch > * {
-  position: relative;
-  transition: color var(--ease);
 }
 
 /* Tarjeta Bento. */
-.card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color var(--ease),
-    translate var(--ease);
+@utility card {
+  @apply rounded-card border border-line bg-surface shadow-card transition-[border-color,translate] hover:border-active hover:bg-glow motion-safe:hover:-translate-y-[3px];
 }
 
-.card:hover {
-  border-color: var(--active);
-  background-image: var(--card-glow);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card:hover {
-    translate: 0 -3px;
-  }
-
-  /* Aparición al entrar en pantalla; sin soporte, el contenido se ve desde el inicio. */
-  @supports (animation-timeline: view()) {
-    .reveal {
+/* Aparición al entrar en pantalla; sin soporte, el contenido se ve desde el inicio. */
+@utility reveal {
+  @variant motion-safe {
+    @supports (animation-timeline: view()) {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
@@ -295,5 +236,19 @@ blockquote {
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@utility no-print {
+  @media print {
+    display: none !important;
+  }
+}
+
+@utility print-only {
+  display: none;
+
+  @media print {
+    display: block !important;
   }
 }
