@@ -12,7 +12,7 @@ export const AUTHOR = {
   name: 'Javi',
   /** Para documentos formales, como el CV. */
   fullName: 'Francisco Javier Montoya Díaz',
-  email: 'javiermontoya131@gmail.com',
+  email: 'hola@jmontoya.app',
   phone: '+503 7296-8727',
   location: 'El Salvador',
 } as const;
