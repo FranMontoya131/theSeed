@@ -13,7 +13,8 @@ const groups = [
     id: 'acciones',
     label: t.actions,
     items: [
-      { label: t.print, shortcut: 'P' },
+      { label: t.print, action: 'print', shortcut: 'P' },
+      { label: t.changeTheme, action: 'theme' },
       {
         label: textsFor(other).viewInThisLanguage,
         href: translatePath(Astro.url.pathname, other),
@@ -49,7 +50,7 @@ const groups = [
 </button>
 
 <dialog
-  class="no-print m-auto mt-[15vh] w-[min(32rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-cv-control bg-white text-cv-ink shadow-modal backdrop:bg-black/30"
+  class="no-print m-auto mt-[15vh] w-[min(32rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-cv-control bg-surface text-cv-ink shadow-modal backdrop:bg-black/30"
   data-palette
   aria-label={t.palette}
 >
@@ -98,14 +99,21 @@ const groups = [
               {item.label}
             </a>
           ) : (
-            <button {...option} type="button" data-print>
+            <button
+              {...option}
+              type="button"
+              data-print={item.action === 'print'}
+              data-theme-command={item.action === 'theme'}
+            >
               {item.label}
-              <span aria-hidden="true">
-                <kbd class={key} data-mod>
-                  Ctrl
-                </kbd>{' '}
-                <kbd class={key}>{item.shortcut}</kbd>
-              </span>
+              {'shortcut' in item && (
+                <span aria-hidden="true">
+                  <kbd class={key} data-mod>
+                    Ctrl
+                  </kbd>{' '}
+                  <kbd class={key}>{item.shortcut}</kbd>
+                </span>
+              )}
             </button>
           );
         })}
@@ -219,4 +227,8 @@ const groups = [
   for (const button of document.querySelectorAll('[data-print]')) {
     button.addEventListener('click', () => window.print());
   }
+
+  dialog
+    .querySelector('[data-theme-command]')!
+    .addEventListener('click', () => document.dispatchEvent(new Event('theme:toggle')));
 </script>

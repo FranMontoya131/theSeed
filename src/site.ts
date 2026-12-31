@@ -5,9 +5,15 @@ export const SITE = {
 
 export const AUTHOR = {
   name: 'Javi',
+  /** Para documentos formales, como el CV. */
+  fullName: 'Francisco Javier Montoya Díaz',
   email: 'javiermontoya131@gmail.com',
+  phone: '+503 7296-8727',
   location: 'El Salvador',
 } as const;
+
+/** Con `false`, el CV deja de mostrar la etiqueta "Open to Work". */
+export const OPEN_TO_WORK: boolean = true;
 
 /** `icon` es el trazo de un SVG de 16x16 (Bootstrap Icons, licencia MIT). */
 export const SOCIAL = [

@@ -5,7 +5,7 @@ import { getEntries } from '@/entries';
 import { EDUCATION, EXPERIENCE, SKILLS } from '@/experience';
 import { localePath, useI18n } from '@/i18n';
 import { photo } from '@/photo';
-import { AUTHOR, SOCIAL } from '@/site';
+import { AUTHOR, OPEN_TO_WORK, SOCIAL } from '@/site';
 import Icon from './Icon.astro';
 
 const { lang, t } = useI18n(Astro.url);
@@ -34,16 +34,37 @@ const printLinks = [
   <header class="flex break-inside-avoid flex-col-reverse items-center justify-between gap-5 sm:flex-row">
     <div class="grid w-full gap-2 sm:w-auto sm:max-w-120 print:max-w-none print:flex-1">
       <h1 class="font-cv text-[2rem] leading-[1.15] font-bold tracking-tight text-cv-ink">
-        {AUTHOR.name}
+        {AUTHOR.fullName}
       </h1>
+      {OPEN_TO_WORK && (
+        <p
+          lang="en"
+          class="flex w-fit items-center gap-2 rounded-full border border-cv-active/45 bg-cv-active/12 px-3 py-1 text-xs leading-[1.2] font-semibold text-cv-ink"
+        >
+          <span class="size-2 rounded-full bg-cv-active" aria-hidden="true" />
+          Open to Work
+        </p>
+      )}
       <p>{t.tagline}</p>
-      <p class="flex items-center gap-[0.35rem] text-[0.825rem]">
-        <Icon size={14}>
-          <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"></path>
-          <circle cx="12" cy="9.5" r="2.5"></circle>
-        </Icon>
-        {AUTHOR.location}
-      </p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.825rem]">
+        <p class="flex items-center gap-[0.35rem]">
+          <Icon size={14}>
+            <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"></path>
+            <circle cx="12" cy="9.5" r="2.5"></circle>
+          </Icon>
+          {AUTHOR.location}
+        </p>
+        <a
+          class="flex items-center gap-[0.35rem] whitespace-nowrap hover:text-cv-ink"
+          href={`tel:${AUTHOR.phone.replace(/[^+\d]/g, '')}`}
+          aria-label={`${t.phone}: ${AUTHOR.phone}`}
+        >
+          <Icon size={14}>
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path>
+          </Icon>
+          {AUTHOR.phone}
+        </a>
+      </div>
       <ul class="no-print mt-1 flex gap-2" role="list">
         <li>
           <a
@@ -94,7 +115,7 @@ const printLinks = [
       <Image
         class="size-[128px] flex-none rounded-2xl object-cover object-top"
         src={photo}
-        alt={`${t.photoOf} ${AUTHOR.name}`}
+        alt={`${t.photoOf} ${AUTHOR.fullName}`}
         width={128}
         height={128}
         densities={[1, 2, 3]}
@@ -105,7 +126,7 @@ const printLinks = [
     )}
   </header>
 
-  <section class="print:mt-6" aria-labelledby="titulo-sobre-mi">
+  <section class="print:mt-4" aria-labelledby="titulo-sobre-mi">
     <h2 class={sectionTitle} id="titulo-sobre-mi">
       {t.aboutMe}
     </h2>
@@ -113,7 +134,7 @@ const printLinks = [
   </section>
 
   {history.map(({ id, heading, items }) => (
-    <section class="print:mt-6" aria-labelledby={`titulo-${id}`}>
+    <section class="print:mt-4" aria-labelledby={`titulo-${id}`}>
       <h2 class={sectionTitle} id={`titulo-${id}`}>
         {heading}
       </h2>
@@ -145,14 +166,14 @@ const printLinks = [
   ))}
 
   {projects.length > 0 && (
-    <section class="print:mt-6" aria-labelledby="titulo-proyectos">
+    <section class="print:mt-4" aria-labelledby="titulo-proyectos">
       <h2 class={sectionTitle} id="titulo-proyectos">
         {t.projects}
       </h2>
       <div class="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         {projects.map(({ entry: { data }, slug, lang: entryLang }) => (
           <article
-            class="flex break-inside-avoid flex-col justify-between gap-3 rounded-lg border border-cv-card p-4"
+            class="flex break-inside-avoid flex-col justify-between gap-3 rounded-lg border border-cv-card bg-surface p-4"
             lang={entryLang}
           >
             <div>
@@ -185,13 +206,13 @@ const printLinks = [
     </section>
   )}
 
-  <section class="print:mt-6" aria-labelledby="titulo-aptitudes">
+  <section class="print:mt-4" aria-labelledby="titulo-aptitudes">
     <h2 class={sectionTitle} id="titulo-aptitudes">
       {t.skills}
     </h2>
-    <ul class="flex break-inside-avoid flex-wrap gap-2" role="list">
+    <ul class="flex break-inside-avoid flex-wrap gap-2 print:gap-1.5" role="list">
       {Object.keys(SKILLS).map((skill) => (
-        <li class="rounded-md bg-cv-soft px-[0.6rem] py-1 text-xs leading-[1.2] font-medium text-white">
+        <li class="rounded-md bg-cv-skill px-[0.6rem] py-1 text-xs leading-[1.2] font-medium text-white">
           {skill === 'Desarrollo ágil' ? t.agile : skill}
         </li>
       ))}

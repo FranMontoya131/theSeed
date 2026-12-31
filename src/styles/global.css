@@ -29,19 +29,21 @@
   --color-online: #22c55e;
   --color-online-glow: rgb(34 197 94 / 0.35);
 
-  /* Paleta del CV: siempre clara y monocroma. */
-  --color-cv-ink: #111111;
-  --color-cv-soft: #444444;
-  --color-cv-muted: #666666;
-  --color-cv-subtle: #777777;
-  --color-cv-tag: #eeeeee;
-  --color-cv-hover: #f3f4f6;
-  --color-cv-bar: #fdfdfd;
-  --color-cv-line: #eeeeee;
-  --color-cv-card: #f2f2f2;
-  --color-cv-control: #e5e7eb;
-  --color-cv-control-hover: #cccccc;
-  --color-cv-active: #00bc46;
+  /* Paleta del CV: monocroma en claro; en oscuro, la del sitio. Al imprimir siempre es clara. */
+  --color-cv-page: light-dark(#ffffff, #0a0a0f);
+  --color-cv-ink: light-dark(#111111, #f8fafc);
+  --color-cv-soft: light-dark(#444444, #cbd5e1);
+  --color-cv-muted: light-dark(#666666, #94a3b8);
+  --color-cv-subtle: light-dark(#777777, #94a3b8);
+  --color-cv-tag: light-dark(#eeeeee, #1e1e2a);
+  --color-cv-skill: light-dark(#444444, rgb(167 139 250 / 0.16));
+  --color-cv-hover: light-dark(#f3f4f6, #1e1e2a);
+  --color-cv-bar: light-dark(#fdfdfd, #13131a);
+  --color-cv-line: light-dark(#eeeeee, rgb(255 255 255 / 0.08));
+  --color-cv-card: light-dark(#f2f2f2, rgb(255 255 255 / 0.08));
+  --color-cv-control: light-dark(#e5e7eb, rgb(255 255 255 / 0.14));
+  --color-cv-control-hover: light-dark(#cccccc, rgb(124 58 237 / 0.55));
+  --color-cv-active: light-dark(#00bc46, #22c55e);
 
   --background-image-brand: linear-gradient(
     90deg,

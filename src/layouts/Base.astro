@@ -6,6 +6,7 @@ import Icon from '@/components/Icon.astro';
 import LangSwitch from '@/components/LangSwitch.astro';
 import Logo from '@/components/Logo.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
+import ThemeScript from '@/components/ThemeScript.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import { LANGS, localePath, translatePath, useI18n } from '@/i18n';
 import { NAV, SITE } from '@/site';
@@ -32,35 +33,7 @@ const isCurrent = (id: string) => path.startsWith(`/${id}/`);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0a0a0f" />
-    <script is:inline>
-      // En línea y antes de pintar la página, para evitar un destello del tema equivocado.
-      (() => {
-        // El diseño es oscuro por defecto; el claro solo se usa si alguien lo eligió.
-        const saved = () => {
-          try {
-            return localStorage.getItem('theme');
-          } catch {
-            return null;
-          }
-        };
-        const apply = (theme) => {
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content =
-            theme === 'dark' ? '#0a0a0f' : '#f8f9fa';
-        };
-        apply(saved() === 'light' ? 'light' : 'dark');
-        document.addEventListener('theme:toggle', () => {
-          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-          try {
-            localStorage.setItem('theme', next);
-          } catch {
-            // Sin almacenamiento, el cambio dura solo esta página.
-          }
-          apply(next);
-        });
-      })();
-    </script>
+    <ThemeScript />
     <Font cssVariable="--astro-font-display" preload />
     <Font cssVariable="--astro-font-body" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--astro-font-mono" />
