@@ -1,0 +1,137 @@
+---
+import CommandPalette from '@/components/CommandPalette.astro';
+import Cv from '@/components/Cv.astro';
+import { LANGS, langPaths, textsFor, translatePath, useI18n } from '@/i18n';
+import { AUTHOR } from '@/site';
+
+// No usa el layout del sitio: el CV es un documento claro, pensado para imprimirse.
+export const getStaticPaths = langPaths;
+
+const { lang, t } = useI18n(Astro.url);
+const other = LANGS.find((item) => item !== lang)!;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{`${AUTHOR.name} - CV`}</title>
+    <meta name="description" content={t.tagline} />
+  </head>
+  <body>
+    <nav class="no-print" aria-label={t.options}>
+      <a
+        href={translatePath(Astro.url.pathname, other)}
+        hreflang={other}
+        lang={other}
+        aria-label={`${other.toUpperCase()}, ${textsFor(other).langName}`}
+      >
+        {other.toUpperCase()}
+      </a>
+      <button type="button" data-print>
+        {t.print}
+      </button>
+    </nav>
+    <Cv />
+    <CommandPalette />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --cv-primary: #111111;
+    --cv-secondary: #444444;
+    --cv-muted: #666666;
+    --cv-subtle: #777777;
+    --cv-tag: #eeeeee;
+    --cv-tag-dark: #444444;
+    --cv-hover: #f3f4f6;
+    --cv-footer: #fdfdfd;
+    --cv-border-card: #f2f2f2;
+    --cv-border: #eeeeee;
+    --cv-border-interactive: #e5e7eb;
+    --cv-border-hover: #cccccc;
+    --cv-active: #00bc46;
+    --cv-heading: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --cv-body: Menlo, Monaco, 'Lucida Console', 'Courier New', monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--cv-muted);
+    font: 0.875rem/1.55 var(--cv-body);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cv-primary);
+    outline-offset: 2px;
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  @media print {
+    /* Un poco más pequeño, para que el CV quepa en una hoja carta. */
+    :root {
+      font-size: 93.75%;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    .print-only {
+      display: block !important;
+    }
+  }
+</style>
+
+<style>
+  nav {
+    position: absolute;
+    top: 1rem;
+    right: max(1.5rem, calc(50% - 350px + 1.5rem));
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  nav a,
+  nav button {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    padding: 0 0.6rem;
+    border: 1px solid var(--cv-border-interactive);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--cv-secondary);
+    font: 0.75rem/1 var(--cv-body);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  nav a:hover,
+  nav button:hover {
+    border-color: var(--cv-border-hover);
+    background: var(--cv-hover);
+  }
+</style>

@@ -10,10 +10,10 @@ const { entry, slug, lang: entryLang } = Astro.props;
 const { collection, data } = entry;
 ---
 
-<li class="reveal">
+<li class="entry reveal">
   <article class="card">
     <div class="cover">
-      {data.tags[0] && <span class="tag">{data.tags[0]}</span>}
+      {collection === 'blog' && data.tags[0] && <span class="tag">{data.tags[0]}</span>}
       <div class="window">
         <svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true">
           {collection === 'proyectos' ? (
@@ -29,6 +29,13 @@ const { collection, data } = entry;
         <a href={localePath(lang, `/${collection}/${slug}/`)}>{data.title}</a>
       </h3>
       <p>{data.description}</p>
+      {collection === 'proyectos' && data.tags.length > 0 && (
+        <ul role="list" aria-label={t.technologies} lang={lang}>
+          {data.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )}
       <small class="muted" lang={lang}>
         <FormattedDate date={data.date} />
         {'status' in data && ` · ${t.status[data.status]}`}
@@ -38,12 +45,12 @@ const { collection, data } = entry;
 </li>
 
 <style>
-  li {
+  .entry {
     container-type: inline-size;
   }
 
   /* Con un número impar de tarjetas, la primera ocupa todo el ancho. */
-  li:first-child:nth-last-child(odd) {
+  .entry:first-child:nth-last-child(odd) {
     grid-column: 1 / -1;
   }
 
@@ -139,6 +146,24 @@ const { collection, data } = entry;
   p {
     margin: 0.5rem 0 1.25rem;
     color: var(--muted);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul li {
+    padding: 0.2rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--link) 45%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--link) 12%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
   }
 
   small {

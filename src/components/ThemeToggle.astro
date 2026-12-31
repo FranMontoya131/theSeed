@@ -5,19 +5,21 @@ const { t } = useI18n(Astro.url);
 ---
 
 <button
+  class="switch"
   type="button"
+  role="switch"
   data-theme-toggle
   aria-label={t.darkTheme}
-  aria-pressed="false"
+  aria-checked="true"
   title={t.changeTheme}
   hidden
 >
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-    <g class="sun">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-    </g>
-    <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+  <svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
   </svg>
 </button>
 
@@ -26,7 +28,7 @@ const { t } = useI18n(Astro.url);
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
   if (button) {
-    const update = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    const update = () => button.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
     update();
     new MutationObserver(update).observe(root, { attributeFilter: ['data-theme'] });
     button.addEventListener('click', () => document.dispatchEvent(new Event('theme:toggle')));
@@ -35,27 +37,6 @@ const { t } = useI18n(Astro.url);
 </script>
 
 <style>
-  button {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    border: 1px solid var(--control);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-  }
-
-  button[hidden] {
-    display: none;
-  }
-
-  button:hover {
-    background: var(--elevated);
-  }
-
   svg {
     fill: none;
     stroke: currentColor;
@@ -64,13 +45,13 @@ const { t } = useI18n(Astro.url);
     stroke-linejoin: round;
   }
 
-  /* Muestra el tema al que se cambia. */
-  .sun,
-  :global([data-theme='dark']) .moon {
-    display: none;
+  /* El estado visual depende del tema, que ya está definido antes de pintar la página. */
+  :global([data-theme='dark']) button::before {
+    translate: 100%;
   }
 
-  :global([data-theme='dark']) .sun {
-    display: inline;
+  :global([data-theme='light']) .sun,
+  :global([data-theme='dark']) .moon {
+    color: var(--on-action);
   }
 </style>

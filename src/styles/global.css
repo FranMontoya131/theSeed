@@ -56,9 +56,9 @@
   color-scheme: light;
 }
 
-@media (width < 40rem) {
+@media (width < 52rem) {
   :root {
-    --header-height: 7rem;
+    --header-height: 8.25rem;
   }
 }
 
@@ -215,6 +215,49 @@ blockquote {
 
 .button.primary:hover {
   background: var(--action-hover);
+}
+
+/* Interruptor de dos opciones; la pastilla marca la activa y `.on` la mueve a la segunda. */
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  width: 4.25rem;
+  height: 2.25rem;
+  padding: 3px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-pill);
+  background: var(--elevated);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color var(--ease);
+}
+
+.switch[hidden] {
+  display: none;
+}
+
+.switch:hover {
+  border-color: var(--active);
+}
+
+.switch::before {
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: var(--radius-pill);
+  background: var(--action);
+  transition: translate var(--ease);
+  content: '';
+}
+
+.switch.on::before {
+  translate: 100%;
+}
+
+.switch > * {
+  position: relative;
+  transition: color var(--ease);
 }
 
 /* Tarjeta Bento. */
