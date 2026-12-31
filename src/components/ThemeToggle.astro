@@ -15,9 +15,7 @@ const { t } = useI18n(Astro.url);
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
     <g class="sun">
       <circle cx="12" cy="12" r="4"></circle>
-      <path
-        d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-      ></path>
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
     </g>
     <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
   </svg>
@@ -28,8 +26,7 @@ const { t } = useI18n(Astro.url);
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
   if (button) {
-    const update = () =>
-      button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    const update = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
     update();
     new MutationObserver(update).observe(root, { attributeFilter: ['data-theme'] });
     button.addEventListener('click', () => document.dispatchEvent(new Event('theme:toggle')));
@@ -47,7 +44,7 @@ const { t } = useI18n(Astro.url);
     border: 1px solid var(--control);
     border-radius: 50%;
     background: transparent;
-    color: var(--link);
+    color: var(--text);
     cursor: pointer;
   }
 
@@ -56,7 +53,7 @@ const { t } = useI18n(Astro.url);
   }
 
   button:hover {
-    background: var(--surface);
+    background: var(--elevated);
   }
 
   svg {

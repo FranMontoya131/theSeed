@@ -1,4 +1,4 @@
-/** El español vive en la raíz (`/blog/`) y el inglés bajo `/en/` (`/en/blog/`). */
+/** El español vive en la raíz (`/proyectos/…`) y el inglés bajo `/en/` (`/en/proyectos/…`). */
 export const LANGS = ['es', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'es';
@@ -6,7 +6,7 @@ export const DEFAULT_LANG: Lang = 'es';
 const es = {
   langName: 'Español',
   locale: 'es_SV',
-  siteDescription: 'Un blog personal y un lugar donde crecen mis proyectos.',
+  siteDescription: 'Mi sitio personal: proyectos, experiencia y educación.',
   skip: 'Saltar al contenido',
   mainNav: 'Principal',
   home: 'Inicio',
@@ -20,20 +20,16 @@ const es = {
   tagline: 'Construyo productos web, y aquí cuento cómo.',
   photoOf: 'Foto de',
   seeProjects: 'Ver proyectos',
-  readBlog: 'Leer el blog',
-  featuredProjects: 'Proyectos destacados',
-  allProjects: 'Ver todos los proyectos',
   latestPosts: 'Últimas entradas',
   allPosts: 'Ver todo el blog',
   about: 'Sobre este sitio',
   bio: 'Documento mis proyectos: qué problema resuelven, cómo los construí y qué aprendí, incluidos los errores.',
   blogDescription: 'Notas, ideas y aprendizajes.',
   aboutMe: 'Sobre mí',
-  aboutMeDescription: 'Quién soy y resumen de mi experiencia laboral y educación.',
   /** Los años de experiencia van entre las dos partes. */
   aboutMeIntro: [
     'Me dedico al desarrollo frontend, me encanta JavaScript y tengo',
-    'años de experiencia. En este blog comparto notas, ideas y lo que aprendo al construir productos web.',
+    'años de experiencia. En este sitio comparto notas, ideas y lo que aprendo al construir productos web.',
   ],
   experience: 'Experiencia laboral',
   experienceSummary:
@@ -45,7 +41,6 @@ const es = {
   education: 'Educación',
   skills: 'Aptitudes',
   agile: 'Desarrollo ágil',
-  projectsDescription: 'Proyectos personales en los que trabajo.',
   empty: 'Todavía no hay nada por aquí.',
   code: 'Código',
   demo: 'Demo',
@@ -60,7 +55,7 @@ const es = {
 const en: typeof es = {
   langName: 'English',
   locale: 'en_US',
-  siteDescription: 'A personal blog and a place where my projects grow.',
+  siteDescription: 'My personal site: projects, experience and education.',
   skip: 'Skip to content',
   mainNav: 'Main',
   home: 'Home',
@@ -74,19 +69,15 @@ const en: typeof es = {
   tagline: 'I build web products, and here I share how.',
   photoOf: 'Photo of',
   seeProjects: 'View projects',
-  readBlog: 'Read the blog',
-  featuredProjects: 'Featured projects',
-  allProjects: 'View all projects',
   latestPosts: 'Latest posts',
   allPosts: 'View all posts',
   about: 'About this site',
   bio: 'I document my projects: the problem they solve, how I built them and what I learned, mistakes included.',
   blogDescription: 'Notes, ideas and lessons learned.',
   aboutMe: 'About me',
-  aboutMeDescription: 'Who I am and a summary of my work experience and education.',
   aboutMeIntro: [
     'I work in frontend development, I love JavaScript and I have',
-    'years of experience. On this blog I share notes, ideas and what I learn while building web products.',
+    'years of experience. On this site I share notes, ideas and what I learn while building web products.',
   ],
   experience: 'Work experience',
   experienceSummary:
@@ -98,7 +89,6 @@ const en: typeof es = {
   education: 'Education',
   skills: 'Skills',
   agile: 'Agile development',
-  projectsDescription: 'Personal projects I am working on.',
   empty: 'Nothing here yet.',
   code: 'Code',
   demo: 'Demo',
@@ -119,7 +109,7 @@ export function useI18n({ pathname }: URL) {
 
 export const textsFor = (lang: Lang) => ui[lang];
 
-/** `path` es la ruta en español, por ejemplo `/blog/`. */
+/** `path` es la ruta en español, por ejemplo `/#proyectos`. */
 export const localePath = (lang: Lang, path: string) =>
   lang === DEFAULT_LANG ? path : `/${lang}${path}`;
 

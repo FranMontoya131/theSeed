@@ -13,35 +13,36 @@ const [photo] = Object.values(
 
 <div class="art">
   <svg viewBox="0 0 480 360" aria-hidden="true">
-    {
-      !photo && (
-        <>
-          <path class="blob" d="M70 90C130 10 330 0 410 90s50 220-70 240S70 330 40 250s-10-110 30-160Z"></path>
+    {!photo && (
+      <>
+        <path
+          class="blob"
+          d="M70 90C130 10 330 0 410 90s50 220-70 240S70 330 40 250s-10-110 30-160Z"
+        ></path>
 
-          <g class="line sprout">
-            <path d="M240 172V92"></path>
-            <path class="leaf" d="M240 122c0-32-20-50-54-50 0 32 20 50 54 50Z"></path>
-            <path class="leaf warm" d="M240 100c0-32 20-50 54-50 0 32-20 50-54 50Z"></path>
-          </g>
+        <g class="line sprout">
+          <path d="M240 172V92"></path>
+          <path class="leaf" d="M240 122c0-32-20-50-54-50 0 32 20 50 54 50Z"></path>
+          <path class="leaf warm" d="M240 100c0-32 20-50 54-50 0 32-20 50-54 50Z"></path>
+        </g>
 
-          <rect class="window" x="110" y="170" width="260" height="150" rx="14"></rect>
-          <g class="dots">
-            <circle cx="132" cy="190" r="5"></circle>
-            <circle cx="150" cy="190" r="5"></circle>
-            <circle cx="168" cy="190" r="5"></circle>
-          </g>
-          <g class="code">
-            <path class="c1" d="M134 220h44"></path>
-            <path class="c2" d="M190 220h84"></path>
-            <path class="c3" d="M154 244h64"></path>
-            <path class="c1" d="M230 244h100"></path>
-            <path class="c2" d="M154 268h36"></path>
-            <path class="c3" d="M202 268h72"></path>
-            <path class="c1" d="M134 292h28"></path>
-          </g>
-        </>
-      )
-    }
+        <rect class="window" x="110" y="170" width="260" height="150" rx="14"></rect>
+        <g class="dots">
+          <circle cx="132" cy="190" r="5"></circle>
+          <circle cx="150" cy="190" r="5"></circle>
+          <circle cx="168" cy="190" r="5"></circle>
+        </g>
+        <g class="code">
+          <path class="c1" d="M134 220h44"></path>
+          <path class="c2" d="M190 220h84"></path>
+          <path class="c3" d="M154 244h64"></path>
+          <path class="c1" d="M230 244h100"></path>
+          <path class="c2" d="M154 268h36"></path>
+          <path class="c3" d="M202 268h72"></path>
+          <path class="c1" d="M134 292h28"></path>
+        </g>
+      </>
+    )}
 
     <g class="float">
       <rect class="tile" x="36" y="130" width="64" height="64" rx="16"></rect>
@@ -57,13 +58,11 @@ const [photo] = Object.values(
       <path class="line" d="m406 248 10 10-10 10M422 270h14"></path>
     </g>
   </svg>
-  {
-    photo && (
-      <div class="photo">
-        <ProfilePhoto photo={photo} sizes="(width >= 32rem) 20rem, 62vw" />
-      </div>
-    )
-  }
+  {photo && (
+    <div class="photo">
+      <ProfilePhoto photo={photo} sizes="(width >= 32rem) 20rem, 62vw" />
+    </div>
+  )}
 </div>
 
 <style>
@@ -83,6 +82,14 @@ const [photo] = Object.values(
     height: auto;
   }
 
+  /* Halo tenue detrás de la foto. */
+  .art::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgb(124 58 237 / 0.28), transparent);
+    content: '';
+  }
+
   .photo {
     position: absolute;
     inset: 0;
@@ -92,18 +99,18 @@ const [photo] = Object.values(
   }
 
   .blob {
-    fill: light-dark(var(--sky), #0f4a66);
+    fill: var(--elevated);
     opacity: 0.5;
   }
 
   .window {
-    fill: var(--navy);
-    stroke: var(--blue);
+    fill: var(--surface);
+    stroke: var(--control);
     stroke-width: 2;
   }
 
   .dots {
-    fill: var(--blue);
+    fill: var(--muted);
   }
 
   .code {
@@ -113,15 +120,15 @@ const [photo] = Object.values(
   }
 
   .c1 {
-    stroke: var(--sky);
+    stroke: var(--link);
   }
 
   .c2 {
-    stroke: var(--amber);
+    stroke: var(--pink);
   }
 
   .c3 {
-    stroke: var(--blue);
+    stroke: var(--cyan);
   }
 
   .line {
@@ -133,17 +140,17 @@ const [photo] = Object.values(
   }
 
   .leaf {
-    fill: var(--blue);
+    fill: var(--action);
   }
 
   .warm,
   .top {
-    fill: var(--amber);
+    fill: var(--cyan);
   }
 
   .tile {
-    fill: var(--bg);
-    stroke: var(--border);
+    fill: var(--surface);
+    stroke: var(--control);
     stroke-width: 2;
   }
 

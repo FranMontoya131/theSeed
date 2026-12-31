@@ -21,10 +21,15 @@ export const SOCIAL = [
   },
 ] as const;
 
-/** Rutas en español; `label` es la clave del texto en `src/i18n.ts`. */
-export const NAV = [
-  { href: '/', label: 'home' },
-  { href: '/blog/', label: 'blog' },
-  { href: '/proyectos/', label: 'projects' },
-  { href: '/sobre-mi/', label: 'aboutMe' },
-] as const;
+/** Con `false`, el blog desaparece del menú y de la portada, y sus páginas no se generan. */
+export const BLOG_ENABLED: boolean = false;
+
+/** Secciones de la portada: `id` es su ancla y `label`, la clave del texto en `src/i18n.ts`. */
+export const NAV = (
+  [
+    { id: 'inicio', label: 'home' },
+    { id: 'proyectos', label: 'projects' },
+    { id: 'blog', label: 'blog' },
+    { id: 'sobre-mi', label: 'aboutMe' },
+  ] as const
+).filter(({ id }) => id !== 'blog' || BLOG_ENABLED);

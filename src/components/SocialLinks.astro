@@ -6,23 +6,21 @@ const { t } = useI18n(Astro.url);
 ---
 
 <ul>
-  {
-    SOCIAL.map(({ label, href, icon }) => (
-      <li>
-        <a
-          href={href}
-          target="_blank"
-          rel="me noopener"
-          aria-label={`${label} (${t.newTab})`}
-          title={label}
-        >
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d={icon} />
-          </svg>
-        </a>
-      </li>
-    ))
-  }
+  {SOCIAL.map(({ label, href, icon }) => (
+    <li>
+      <a
+        href={href}
+        target="_blank"
+        rel="me noopener"
+        aria-label={`${label} (${t.newTab})`}
+        title={label}
+      >
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d={icon} />
+        </svg>
+      </a>
+    </li>
+  ))}
 </ul>
 
 <style>
@@ -40,8 +38,10 @@ const { t } = useI18n(Astro.url);
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
+    border: 1px solid var(--control);
     border-radius: 50%;
-    color: var(--link);
+    color: var(--text);
+    transition: background-color var(--ease);
   }
 
   a:hover {

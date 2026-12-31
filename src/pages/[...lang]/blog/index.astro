@@ -3,8 +3,9 @@ import EntryList from '@/components/EntryList.astro';
 import { getEntries } from '@/entries';
 import { langPaths, useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
+import { BLOG_ENABLED } from '@/site';
 
-export const getStaticPaths = langPaths;
+export const getStaticPaths = () => (BLOG_ENABLED ? langPaths() : []);
 
 const { lang, t } = useI18n(Astro.url);
 const entries = await getEntries('blog', lang);

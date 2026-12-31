@@ -20,12 +20,30 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Roboto',
-      cssVariable: '--font-roboto',
+      name: 'Plus Jakarta Sans',
+      cssVariable: '--font-display',
+      weights: ['200 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Inter',
+      cssVariable: '--font-body',
       weights: ['100 900'],
       styles: ['normal', 'italic'],
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-mono',
+      weights: ['100 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['monospace'],
     },
   ],
   markdown: {

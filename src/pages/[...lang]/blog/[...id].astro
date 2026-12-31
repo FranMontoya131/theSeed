@@ -4,8 +4,9 @@ import FormattedDate from '@/components/FormattedDate.astro';
 import { entryPaths, type LocalizedEntry } from '@/entries';
 import { useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
+import { BLOG_ENABLED } from '@/site';
 
-export const getStaticPaths = () => entryPaths('blog');
+export const getStaticPaths = async () => (BLOG_ENABLED ? entryPaths('blog') : []);
 
 type Props = LocalizedEntry<'blog'>;
 

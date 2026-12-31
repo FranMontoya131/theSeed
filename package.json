@@ -15,10 +15,17 @@
     "preview": "astro preview",
     "preview:cloudflare": "yarn build && wrangler dev",
     "deploy": "yarn build && wrangler deploy",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "wrangler": "^4.177.0"
   },
@@ -26,5 +33,8 @@
     "animejs": "^5.1.0",
     "astro": "^7.5.5",
     "sharp": "^0.35.4"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
   }
 }

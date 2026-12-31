@@ -10,22 +10,24 @@ const { entry, slug, lang: entryLang } = Astro.props;
 const { collection, data } = entry;
 ---
 
-<li>
-  <article>
+<li class="reveal">
+  <article class="card">
     <div class="cover">
       {data.tags[0] && <span class="tag">{data.tags[0]}</span>}
-      <svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true">
-        {
-          collection === 'proyectos' ? (
+      <div class="window">
+        <svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true">
+          {collection === 'proyectos' ? (
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
           ) : (
             <path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4M13 20h7" />
-          )
-        }
-      </svg>
+          )}
+        </svg>
+      </div>
     </div>
     <div class="body" lang={entryLang}>
-      <h3><a href={localePath(lang, `/${collection}/${slug}/`)}>{data.title}</a></h3>
+      <h3>
+        <a href={localePath(lang, `/${collection}/${slug}/`)}>{data.title}</a>
+      </h3>
       <p>{data.description}</p>
       <small class="muted" lang={lang}>
         <FormattedDate date={data.date} />
@@ -40,19 +42,17 @@ const { collection, data } = entry;
     container-type: inline-size;
   }
 
+  /* Con un número impar de tarjetas, la primera ocupa todo el ancho. */
+  li:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   article {
     position: relative;
     display: grid;
     height: 100%;
     grid-template-rows: auto 1fr;
     overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    transition: border-color 0.2s;
-  }
-
-  article:hover {
-    border-color: var(--control);
   }
 
   article:has(a:focus-visible) {
@@ -63,22 +63,41 @@ const { collection, data } = entry;
   .cover {
     position: relative;
     display: grid;
+    aspect-ratio: 16 / 10;
+    padding: 14% 10% 0;
+    overflow: hidden;
+    background: var(--gradient-mockup);
+  }
+
+  /* Ventana de navegador; los tres puntos son un degradado repetido. */
+  .window {
+    display: grid;
     place-items: center;
-    min-height: 10rem;
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: var(--sky);
+    margin-bottom: -2px;
+    padding-top: 2rem;
+    border: 1px solid var(--control);
+    border-bottom: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background:
+      radial-gradient(circle, var(--muted) 4px, transparent 4.5px) 0.75rem 0 / 1rem 2rem no-repeat,
+      radial-gradient(circle, var(--muted) 4px, transparent 4.5px) 1.75rem 0 / 1rem 2rem no-repeat,
+      radial-gradient(circle, var(--muted) 4px, transparent 4.5px) 2.75rem 0 / 1rem 2rem no-repeat,
+      linear-gradient(var(--elevated) 2rem, var(--surface) 2rem);
+    box-shadow: var(--shadow-frame);
+    color: var(--link);
   }
 
   .tag {
     position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    padding: 0.15rem 0.75rem;
-    border-radius: 999px;
-    background: var(--action);
-    color: var(--on-action);
-    font-size: 0.85rem;
-    font-weight: 600;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background: #0a0a0f;
+    color: #f8fafc;
+    font: 600 0.75rem/1.2 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   svg {
@@ -90,12 +109,11 @@ const { collection, data } = entry;
   }
 
   .body {
-    padding: 1.25rem;
+    padding: var(--card-padding);
   }
 
   h3 {
     margin: 0;
-    font-size: 1.25rem;
   }
 
   a {
@@ -105,7 +123,6 @@ const { collection, data } = entry;
 
   article:hover a {
     color: var(--link);
-    text-decoration: underline 2px var(--accent);
   }
 
   a:focus-visible {
@@ -120,18 +137,28 @@ const { collection, data } = entry;
   }
 
   p {
-    margin: 0.5rem 0 0.75rem;
+    margin: 0.5rem 0 1.25rem;
+    color: var(--muted);
   }
 
-  @container (width >= 32rem) {
+  small {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  @container (width >= 44rem) {
     article {
       grid-template-rows: none;
-      grid-template-columns: 2fr 3fr;
+      grid-template-columns: 3fr 2fr;
     }
 
     .body {
       align-self: center;
-      padding: 1.75rem;
+      padding: clamp(2rem, 4vw, 3rem);
+    }
+
+    h3 {
+      font-size: 1.75rem;
     }
   }
 </style>

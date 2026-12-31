@@ -22,14 +22,20 @@ const { Content } = await render(entry);
       {t.status[status]}
       {tags.length > 0 && ` · ${tags.join(', ')}`}
     </p>
-    {
-      (repo || demo) && (
-        <p>
-          {demo && <a class="button primary" href={demo}>{t.demo}</a>}{' '}
-          {repo && <a class="button" href={repo}>{t.code}</a>}
-        </p>
-      )
-    }
+    {(repo || demo) && (
+      <p>
+        {demo && (
+          <a class="button primary" href={demo}>
+            {t.demo}
+          </a>
+        )}{' '}
+        {repo && (
+          <a class="button" href={repo}>
+            {t.code}
+          </a>
+        )}
+      </p>
+    )}
     <Content />
   </article>
 </Base>

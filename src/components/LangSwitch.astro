@@ -4,19 +4,17 @@ import { LANGS, textsFor, translatePath, useI18n } from '@/i18n';
 const { lang } = useI18n(Astro.url);
 ---
 
-{
-  LANGS.filter((other) => other !== lang).map((other) => (
-    <a
-      href={translatePath(Astro.url.pathname, other)}
-      hreflang={other}
-      lang={other}
-      title={textsFor(other).langName}
-      aria-label={`${other.toUpperCase()}, ${textsFor(other).langName}`}
-    >
-      {other.toUpperCase()}
-    </a>
-  ))
-}
+{LANGS.filter((other) => other !== lang).map((other) => (
+  <a
+    href={translatePath(Astro.url.pathname, other)}
+    hreflang={other}
+    lang={other}
+    title={textsFor(other).langName}
+    aria-label={`${other.toUpperCase()}, ${textsFor(other).langName}`}
+  >
+    {other.toUpperCase()}
+  </a>
+))}
 
 <style>
   a {
@@ -26,12 +24,14 @@ const { lang } = useI18n(Astro.url);
     height: 2.5rem;
     border: 1px solid var(--control);
     border-radius: 50%;
-    font-size: 0.85rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
     font-weight: 700;
     text-decoration: none;
   }
 
   a:hover {
-    background: var(--surface);
+    background: var(--elevated);
   }
 </style>
