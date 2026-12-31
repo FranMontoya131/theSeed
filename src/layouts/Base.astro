@@ -1,18 +1,20 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import { Font } from 'astro:assets';
 import '@/styles/global.css';
 import Button from '@/components/Button.astro';
 import Icon from '@/components/Icon.astro';
 import LangSwitch from '@/components/LangSwitch.astro';
 import Logo from '@/components/Logo.astro';
+import Seo from '@/components/Seo.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import ThemeScript from '@/components/ThemeScript.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import Wordmark from '@/components/Wordmark.astro';
-import { LANGS, localePath, translatePath, useI18n } from '@/i18n';
+import { localePath, translatePath, useI18n } from '@/i18n';
 import { NAV, SITE } from '@/site';
 
-interface Props {
+interface Props extends Pick<ComponentProps<typeof Seo>, 'contentLang' | 'article' | 'jsonLd'> {
   title?: string;
   description?: string;
   /** La página controla su propio ancho, en vez de usar la columna de lectura. */
@@ -20,8 +22,7 @@ interface Props {
 }
 
 const { lang, t } = useI18n(Astro.url);
-const { title, description = t.siteDescription, wide = false } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const { title, description = t.siteDescription, wide = false, ...seo } = Astro.props;
 const path = translatePath(Astro.url.pathname, 'es');
 const isNotFound = Astro.url.pathname.includes('/404');
 // En la portada, el script del final actualiza la sección actual al desplazarse.
@@ -33,28 +34,17 @@ const isCurrent = (id: string) => path.startsWith(`/${id}/`);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <ThemeScript />
     <Font cssVariable="--astro-font-display" preload />
     <Font cssVariable="--astro-font-body" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--astro-font-mono" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:locale" content={t.locale} />
-    {
-      // Los buscadores exigen URLs absolutas: se activa al definir `site` en astro.config.ts.
-      Astro.site &&
-        !isNotFound &&
-        LANGS.map((other) => (
-          <link
-            rel="alternate"
-            hreflang={other}
-            href={new URL(localePath(other, path), Astro.site)}
-          />
-        ))
-    }
+    <Seo
+      pageTitle={title ? `${title} | ${SITE.name}` : `${SITE.name} | ${t.jobTitle}`}
+      title={title}
+      description={description}
+      noindex={isNotFound}
+      {...seo}
+    />
   </head>
   <body class="flex min-h-dvh flex-col bg-canvas font-body leading-[1.6] text-ink">
     <Button

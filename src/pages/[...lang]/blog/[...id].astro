@@ -4,6 +4,7 @@ import FormattedDate from '@/components/FormattedDate.astro';
 import { entryPaths, type LocalizedEntry } from '@/entries';
 import { useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
+import { entryLd } from '@/schema';
 import { BLOG_ENABLED } from '@/site';
 
 export const getStaticPaths = async () => (BLOG_ENABLED ? entryPaths('blog') : []);
@@ -16,7 +17,13 @@ const { title, description, date, tags } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<Base title={title} description={description}>
+<Base
+  title={title}
+  description={description}
+  contentLang={entryLang}
+  article={{ date, tags }}
+  jsonLd={Astro.site && entryLd(Astro.props, lang, Astro.site)}
+>
   {entryLang !== lang && (
     <p class="rounded-box border border-active bg-surface px-5 py-4">{t.untranslated}</p>
   )}

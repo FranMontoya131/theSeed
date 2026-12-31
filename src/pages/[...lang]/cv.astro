@@ -4,6 +4,7 @@ import Cv from '@/components/Cv.astro';
 import Icon from '@/components/Icon.astro';
 import LangSwitch from '@/components/LangSwitch.astro';
 import Logo from '@/components/Logo.astro';
+import Seo from '@/components/Seo.astro';
 import ThemeScript from '@/components/ThemeScript.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
 import { langPaths, localePath, useI18n } from '@/i18n';
@@ -23,10 +24,8 @@ const { lang, t } = useI18n(Astro.url);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <ThemeScript light="#ffffff" />
-    <title>{`${AUTHOR.fullName} - CV`}</title>
-    <meta name="description" content={t.tagline} />
+    <Seo pageTitle={`${AUTHOR.fullName} - CV`} description={t.cvDescription} />
   </head>
   <body class="bg-cv-page font-cv-mono text-sm leading-[1.55] text-cv-muted [-webkit-print-color-adjust:exact] [print-color-adjust:exact]">
     <a

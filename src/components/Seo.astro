@@ -1,0 +1,89 @@
+---
+// Todo lo que leen los buscadores y las redes al compartir un enlace. Va dentro de `<head>`.
+import { LANGS, DEFAULT_LANG, textsFor, translatePath, useI18n, type Lang } from '@/i18n';
+import { OG_SIZE, ogPath } from '@/og';
+import { SITE } from '@/site';
+
+interface Props {
+  /** Título de la pestaña y de los resultados de búsqueda. */
+  pageTitle: string;
+  /** Título al compartir, si no es el mismo. */
+  title?: string;
+  description: string;
+  noindex?: boolean;
+  /** Idioma real del contenido, si la página se muestra sin traducir. */
+  contentLang?: Lang;
+  /** Solo para entradas del blog. */
+  article?: { date: Date; tags: string[] };
+  /** Datos estructurados de schema.org. */
+  jsonLd?: object;
+}
+
+const { lang, t } = useI18n(Astro.url);
+const {
+  pageTitle,
+  title = pageTitle,
+  description,
+  noindex = false,
+  contentLang = lang,
+  article,
+  jsonLd,
+} = Astro.props;
+
+const { pathname } = Astro.url;
+// Las URLs deben ser absolutas: dependen de `SITE.url` (src/site.ts).
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const hasUrls = Astro.site && !noindex;
+// Una página sin traducir repite el contenido de la original: se indexa solo la original.
+const canonical = hasUrls && absolute(translatePath(pathname, contentLang));
+const alternates = hasUrls && contentLang === lang ? LANGS : [];
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+<meta name="author" content={SITE.name} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{canonical && <link rel="canonical" href={canonical} />}
+{alternates.map((item) => (
+  <link rel="alternate" hreflang={item} href={absolute(translatePath(pathname, item))} />
+))}
+{alternates.length > 0 && (
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href={absolute(translatePath(pathname, DEFAULT_LANG))}
+  />
+)}
+
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={t.locale} />
+{LANGS.filter((item) => item !== lang).map((item) => (
+  <meta property="og:locale:alternate" content={textsFor(item).locale} />
+))}
+{canonical && <meta property="og:url" content={canonical} />}
+{hasUrls && (
+  <>
+    <meta property="og:image" content={absolute(ogPath(pathname))} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(OG_SIZE.width)} />
+    <meta property="og:image:height" content={String(OG_SIZE.height)} />
+    <meta property="og:image:alt" content={title} />
+  </>
+)}
+<meta name="twitter:card" content={hasUrls ? 'summary_large_image' : 'summary'} />
+{article && <meta property="article:published_time" content={article.date.toISOString()} />}
+{article?.tags.map((tag) => (
+  <meta property="article:tag" content={tag} />
+))}
+{jsonLd && (
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}
+  />
+)}

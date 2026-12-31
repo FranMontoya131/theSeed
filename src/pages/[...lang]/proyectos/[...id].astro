@@ -5,6 +5,7 @@ import Button from '@/components/Button.astro';
 import { entryPaths, type LocalizedEntry } from '@/entries';
 import { useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
+import { entryLd } from '@/schema';
 
 export const getStaticPaths = () => entryPaths('proyectos');
 
@@ -18,7 +19,13 @@ const { Content } = await render(entry);
 const isAgendaCore = slug === 'modular-service-saas';
 ---
 
-<Base title={title} description={description} wide={isAgendaCore}>
+<Base
+  title={title}
+  description={description}
+  wide={isAgendaCore}
+  contentLang={entryLang}
+  jsonLd={Astro.site && entryLd(Astro.props, lang, Astro.site)}
+>
   {isAgendaCore ? (
     <AgendaCore title={title} />
   ) : (

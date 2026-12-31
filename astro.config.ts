@@ -1,10 +1,17 @@
 import { rename, rmdir } from 'node:fs/promises';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
+import { SITE } from './src/site';
 
 export default defineConfig({
   vite: { plugins: [tailwindcss()] },
+  site: SITE.url || undefined,
   integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
+    }),
     {
       // Cloudflare busca `en/404.html`, pero Astro genera `en/404/index.html`.
       name: 'english-404',
@@ -16,8 +23,6 @@ export default defineConfig({
       },
     },
   ],
-  // Agrega aquí la URL final cuando publiques el sitio:
-  // site: 'https://tu-dominio.com',
   // Astro descarga la fuente al compilar y la sirve desde el propio sitio.
   fonts: [
     {

@@ -53,6 +53,10 @@ npx yarn@1.22.22 dev
 
 Abre `http://localhost:4321` en tu navegador.
 
+## 🔎 SEO y vista previa al compartir
+
+Escribe la URL pública en `SITE.url` (`src/site.ts`). Con ella, cada compilación genera las URLs canónicas, el sitemap, los datos estructurados y una imagen de 1200x630 por página (`src/pages/og/`).
+
 ## 🌿 Cómo trabajo
 
 `main` siempre refleja lo que está publicado. Cada cambio nace en una rama corta y llega por pull request:

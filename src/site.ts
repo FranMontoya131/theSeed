@@ -1,6 +1,11 @@
 // Los textos traducibles están en src/i18n.ts.
 export const SITE = {
   name: 'Javier Montoya',
+  /**
+   * URL pública, por ejemplo `https://tu-dominio.com`. Mientras esté vacía no se generan
+   * las URLs canónicas, el sitemap, los datos estructurados ni la imagen para compartir.
+   */
+  url: '',
 } as const;
 
 export const AUTHOR = {

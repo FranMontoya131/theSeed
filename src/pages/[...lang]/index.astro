@@ -9,6 +9,7 @@ import { getEntries } from '@/entries';
 import { EDUCATION, EXPERIENCE } from '@/experience';
 import { langPaths, localePath, useI18n } from '@/i18n';
 import Base from '@/layouts/Base.astro';
+import { profileLd } from '@/schema';
 import { AUTHOR, BLOG_ENABLED, SOCIAL } from '@/site';
 
 export const getStaticPaths = langPaths;
@@ -20,7 +21,7 @@ const projects = await getEntries('proyectos', lang);
 const posts = BLOG_ENABLED ? (await getEntries('blog', lang)).slice(0, 4) : [];
 ---
 
-<Base wide>
+<Base wide jsonLd={Astro.site && profileLd(lang, Astro.site)}>
   {/* El fondo sube por detrás del menú flotante. */}
   <section
     class="relative -mt-(--header-height) overflow-hidden pt-(--header-height) before:absolute before:inset-0 before:bg-dots before:mask-[linear-gradient(#000,transparent)] before:bg-size-[1.75rem_1.75rem] before:opacity-10"

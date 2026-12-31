@@ -6,7 +6,11 @@ export const DEFAULT_LANG: Lang = 'es';
 const es = {
   langName: 'Español',
   locale: 'es_SV',
-  siteDescription: 'Mi sitio personal: proyectos, experiencia y educación.',
+  jobTitle: 'Desarrollador frontend',
+  siteDescription:
+    'Desarrollador frontend en El Salvador. Trabajo en desarrollo web desde 2018, hoy con React y TypeScript. Conoce mis proyectos, mi experiencia y mi CV.',
+  cvDescription:
+    'CV de Francisco Javier Montoya Díaz, desarrollador frontend en El Salvador: experiencia laboral, proyectos, educación y aptitudes en React, TypeScript y Firebase.',
   skip: 'Saltar al contenido',
   mainNav: 'Principal',
   blog: 'Blog',
@@ -75,7 +79,11 @@ const es = {
 const en: typeof es = {
   langName: 'English',
   locale: 'en_US',
-  siteDescription: 'My personal site: projects, experience and education.',
+  jobTitle: 'Frontend developer',
+  siteDescription:
+    'Frontend developer based in El Salvador. Working in web development since 2018, currently with React and TypeScript. See my projects, experience and CV.',
+  cvDescription:
+    'CV of Francisco Javier Montoya Díaz, frontend developer based in El Salvador: work experience, projects, education and skills in React, TypeScript and Firebase.',
   skip: 'Skip to content',
   mainNav: 'Main',
   blog: 'Blog',
