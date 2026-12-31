@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/** Enlace con aspecto de botón. */
+interface Props extends HTMLAttributes<'a'> {
+  variant?: keyof typeof variants;
+}
+
+const variants = {
+  primary:
+    'border-transparent bg-action px-[1.6rem] py-3 text-white shadow-accent hover:bg-action-hover',
+  outline: 'border-control px-[1.6rem] py-3 text-ink hover:border-active hover:bg-elevated',
+  icon: 'size-[3.2rem] border-control text-ink hover:border-active hover:bg-elevated',
+};
+
+const { variant = 'outline', class: className, ...attrs } = Astro.props;
+---
+
+<a
+  class:list={[
+    'inline-flex items-center justify-center gap-[0.65rem] rounded-full border font-semibold transition-colors',
+    variants[variant],
+    className,
+  ]}
+  {...attrs}
+>
+  <slot />
+</a>

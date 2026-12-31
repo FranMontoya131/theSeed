@@ -2,6 +2,8 @@
 import type { LocalizedEntry } from '@/entries';
 import { localePath, useI18n } from '@/i18n';
 import FormattedDate from './FormattedDate.astro';
+import Icon from './Icon.astro';
+import Tag from './Tag.astro';
 
 type Props = LocalizedEntry;
 
@@ -10,128 +12,56 @@ const { entry, slug, lang: entryLang } = Astro.props;
 const { collection, data } = entry;
 ---
 
-<li>
-  <article>
-    <div class="cover">
-      {data.tags[0] && <span class="tag">{data.tags[0]}</span>}
-      <svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true">
-        {
-          collection === 'proyectos' ? (
+{/* Con un número impar de tarjetas, la primera ocupa todo el ancho. */}
+<li class="@container reveal first:nth-last-[odd]:col-span-full">
+  <article class="group relative grid h-full card grid-rows-[auto_1fr] overflow-hidden has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-link @min-[44rem]:grid-cols-[3fr_2fr] @min-[44rem]:grid-rows-none">
+    <div class="relative grid aspect-16/10 overflow-hidden bg-mockup px-[10%] pt-[14%]">
+      {collection === 'blog' && data.tags[0] && (
+        <span class="absolute top-4 left-4 rounded-full bg-[#0a0a0f] px-[0.8rem] py-[0.35rem] font-mono text-xs leading-[1.2] font-semibold tracking-[0.12em] text-[#f8fafc] uppercase">
+          {data.tags[0]}
+        </span>
+      )}
+      {/* Ventana de navegador. */}
+      <div class="-mb-0.5 flex flex-col overflow-hidden rounded-t-box border border-b-0 border-control bg-surface text-link shadow-frame">
+        <div class="flex h-8 flex-none items-center gap-2 bg-elevated px-4">
+          <span class="size-2 rounded-full bg-muted"></span>
+          <span class="size-2 rounded-full bg-muted"></span>
+          <span class="size-2 rounded-full bg-muted"></span>
+        </div>
+        <Icon size={64} stroke-width="1.5" class="m-auto">
+          {collection === 'proyectos' ? (
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
           ) : (
             <path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4M13 20h7" />
-          )
-        }
-      </svg>
+          )}
+        </Icon>
+      </div>
     </div>
-    <div class="body" lang={entryLang}>
-      <h3><a href={localePath(lang, `/${collection}/${slug}/`)}>{data.title}</a></h3>
-      <p>{data.description}</p>
-      <small class="muted" lang={lang}>
+    <div
+      class="p-card @min-[44rem]:self-center @min-[44rem]:p-[clamp(2rem,4vw,3rem)]"
+      lang={entryLang}
+    >
+      <h3 class="heading text-subtitle font-semibold @min-[44rem]:text-[1.75rem]">
+        {/* Toda la tarjeta es clicable, con un solo enlace para lectores de pantalla. */}
+        <a
+          class="group-hover:text-link after:absolute after:inset-0 focus-visible:outline-none"
+          href={localePath(lang, `/${collection}/${slug}/`)}
+        >
+          {data.title}
+        </a>
+      </h3>
+      <p class="mt-2 mb-5 text-muted">{data.description}</p>
+      {collection === 'proyectos' && data.tags.length > 0 && (
+        <ul class="mb-5 flex flex-wrap gap-2" role="list" aria-label={t.technologies} lang={lang}>
+          {data.tags.map((tag) => (
+            <Tag>{tag}</Tag>
+          ))}
+        </ul>
+      )}
+      <small class="font-mono text-[0.8rem] text-muted" lang={lang}>
         <FormattedDate date={data.date} />
         {'status' in data && ` · ${t.status[data.status]}`}
       </small>
     </div>
   </article>
 </li>
-
-<style>
-  li {
-    container-type: inline-size;
-  }
-
-  article {
-    position: relative;
-    display: grid;
-    height: 100%;
-    grid-template-rows: auto 1fr;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    transition: border-color 0.2s;
-  }
-
-  article:hover {
-    border-color: var(--control);
-  }
-
-  article:has(a:focus-visible) {
-    outline: 2px solid var(--link);
-    outline-offset: 3px;
-  }
-
-  .cover {
-    position: relative;
-    display: grid;
-    place-items: center;
-    min-height: 10rem;
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: var(--sky);
-  }
-
-  .tag {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    padding: 0.15rem 0.75rem;
-    border-radius: 999px;
-    background: var(--action);
-    color: var(--on-action);
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-
-  svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .body {
-    padding: 1.25rem;
-  }
-
-  h3 {
-    margin: 0;
-    font-size: 1.25rem;
-  }
-
-  a {
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  article:hover a {
-    color: var(--link);
-    text-decoration: underline 2px var(--accent);
-  }
-
-  a:focus-visible {
-    outline: none;
-  }
-
-  /* Toda la tarjeta es clicable, con un solo enlace para lectores de pantalla. */
-  a::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-  }
-
-  p {
-    margin: 0.5rem 0 0.75rem;
-  }
-
-  @container (width >= 32rem) {
-    article {
-      grid-template-rows: none;
-      grid-template-columns: 2fr 3fr;
-    }
-
-    .body {
-      align-self: center;
-      padding: 1.75rem;
-    }
-  }
-</style>

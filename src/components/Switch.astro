@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/**
+ * Aspecto de interruptor de dos opciones, para un botón o un enlace.
+ * `thumb` son las clases que mueven la pastilla sobre la opción activa.
+ */
+type Props = { thumb?: string | false } & (
+  ({ as: 'a' } & HTMLAttributes<'a'>) | ({ as: 'button' } & HTMLAttributes<'button'>)
+);
+
+const { as: Element, thumb, class: className, ...rest } = Astro.props;
+// TypeScript no relaciona `as` con sus atributos; `Props` ya los validó.
+const attrs = rest as HTMLAttributes<'button'>;
+---
+
+<Element
+  class:list={[
+    'relative grid h-9 w-17 cursor-pointer grid-cols-2 place-items-center rounded-full border border-control bg-elevated p-[3px] text-muted transition-colors hover:border-active',
+    className,
+  ]}
+  {...attrs}
+>
+  <span
+    class:list={[
+      'absolute inset-y-[3px] right-1/2 left-[3px] rounded-full bg-action transition-transform',
+      thumb,
+    ]}
+    aria-hidden="true"
+  ></span>
+  <slot />
+</Element>

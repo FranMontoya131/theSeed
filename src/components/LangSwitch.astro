@@ -1,37 +1,25 @@
 ---
 import { LANGS, textsFor, translatePath, useI18n } from '@/i18n';
+import Switch from './Switch.astro';
 
 const { lang } = useI18n(Astro.url);
+const other = LANGS.find((item) => item !== lang)!;
 ---
 
-{
-  LANGS.filter((other) => other !== lang).map((other) => (
-    <a
-      href={translatePath(Astro.url.pathname, other)}
-      hreflang={other}
-      lang={other}
-      title={textsFor(other).langName}
-      aria-label={`${other.toUpperCase()}, ${textsFor(other).langName}`}
-    >
-      {other.toUpperCase()}
-    </a>
-  ))
-}
-
-<style>
-  a {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid var(--control);
-    border-radius: 50%;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  a:hover {
-    background: var(--surface);
-  }
-</style>
+{/* Cambiar de idioma lleva a otra página: es un enlace con aspecto de interruptor. */}
+<Switch
+  as="a"
+  class="font-mono text-xs font-bold"
+  thumb={lang === LANGS[1] && 'translate-x-full'}
+  href={translatePath(Astro.url.pathname, other)}
+  hreflang={other}
+  lang={other}
+  title={textsFor(other).langName}
+  aria-label={`${other.toUpperCase()}, ${textsFor(other).langName}`}
+>
+  {LANGS.map((item) => (
+    <span class:list={['relative', item === lang && 'text-white']} aria-hidden="true">
+      {item.toUpperCase()}
+    </span>
+  ))}
+</Switch>

@@ -5,47 +5,21 @@ import { SOCIAL } from '@/site';
 const { t } = useI18n(Astro.url);
 ---
 
-<ul>
-  {
-    SOCIAL.map(({ label, href, icon }) => (
-      <li>
-        <a
-          href={href}
-          target="_blank"
-          rel="me noopener"
-          aria-label={`${label} (${t.newTab})`}
-          title={label}
-        >
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d={icon} />
-          </svg>
-        </a>
-      </li>
-    ))
-  }
+<ul class="flex justify-center gap-2">
+  {SOCIAL.map(({ label, href, icon }) => (
+    <li>
+      <a
+        class="grid size-11 place-items-center rounded-full border border-control text-ink transition-colors hover:bg-action hover:text-white"
+        href={href}
+        target="_blank"
+        rel="me noopener"
+        aria-label={`${label} (${t.newTab})`}
+        title={label}
+      >
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d={icon} />
+        </svg>
+      </a>
+    </li>
+  ))}
 </ul>
-
-<style>
-  ul {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    color: var(--link);
-  }
-
-  a:hover {
-    background: var(--action);
-    color: var(--on-action);
-  }
-</style>

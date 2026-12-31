@@ -12,6 +12,12 @@ export const SKILLS = {
   React: 'interface',
   Tailwind: 'interface',
   Firebase: 'server',
+  'Firebase Auth': 'server',
+  'Firebase Hosting': 'server',
+  Firestore: 'server',
+  'Cloud Functions': 'server',
+  Storage: 'server',
+  Cloudflare: 'server',
   Laravel: 'server',
   'Node.js': 'server',
   'Desarrollo ágil': 'method',
@@ -37,28 +43,15 @@ export const EXPERIENCE: Milestone[] = [
   {
     title: { es: 'Frontend Developer', en: 'Frontend Developer' },
     organization: 'Doral Overseas',
-    start: '2021-11',
+    start: '2020-09',
     type: 'partTime',
     location: 'San José, Costa Rica',
     remote: true,
     summary: {
-      es: 'Desarrollo de un sitio web serverless con React y Firebase.',
-      en: 'Development of a serverless website with React and Firebase.',
+      es: 'Diseño y desarrollo desde cero de una plataforma serverless para la administración integral de condominios, evolucionando el producto en producción con React, TypeScript y Firebase.',
+      en: 'Design and development from scratch of a serverless platform for end-to-end condominium management, evolving the product in production with React, TypeScript and Firebase.',
     },
     skills: ['React', 'TypeScript', 'Tailwind', 'Node.js', 'Firebase', 'JavaScript'],
-  },
-  {
-    title: { es: 'Frontend Developer', en: 'Frontend Developer' },
-    organization: 'Vínculos Estratégicos',
-    start: '2020-09',
-    end: '2021-10',
-    type: 'fullTime',
-    location: 'El Salvador',
-    summary: {
-      es: 'Desarrollo de un sitio web serverless con Angular 9 y Firebase.',
-      en: 'Development of a serverless website with Angular 9 and Firebase.',
-    },
-    skills: ['Angular', 'Firebase', 'Node.js'],
   },
   {
     title: { es: 'Analista Programador', en: 'Programmer Analyst' },
@@ -72,18 +65,6 @@ export const EXPERIENCE: Milestone[] = [
       en: 'Development of web applications with React, using Firebase Authentication, Storage, Firestore, Cloud Functions and Hosting.',
     },
     skills: ['React', 'Firebase', 'JavaScript', 'HTML5'],
-  },
-  {
-    title: { es: 'Programador de PHP', en: 'PHP Developer' },
-    organization: 'Grupo Invictus',
-    start: '2018-11',
-    end: '2019-01',
-    location: 'San Salvador, El Salvador',
-    summary: {
-      es: 'Desarrollo de aplicaciones web con Laravel.',
-      en: 'Development of web applications with Laravel.',
-    },
-    skills: ['PHP', 'Laravel'],
   },
 ];
 

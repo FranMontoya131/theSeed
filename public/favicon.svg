@@ -1,1 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#023047"/><path d="M16 26V15M16 17c0-5-3-8-8-8 0 5 3 8 8 8Zm0-3c0-4 3-7 8-7 0 5-3 7-8 7Z" fill="#ffb703" stroke="#ffb703" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 28 184 184" fill="none">
+  <defs>
+    <linearGradient id="topBase" x1="92" y1="32" x2="162" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    <linearGradient id="bodyBase" x1="68" y1="120" x2="175" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="40%" stop-color="#6366F1" />
+      <stop offset="72%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient
+      id="ribbonPink"
+      x1="172"
+      y1="60"
+      x2="95"
+      y2="208"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.75" />
+      <stop offset="55%" stop-color="#EC4899" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient
+      id="ribbonCyan"
+      x1="68"
+      y1="136"
+      x2="155"
+      y2="198"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient
+      id="stemHighlight"
+      x1="142"
+      y1="32"
+      x2="142"
+      y2="175"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.85" />
+      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="clipTop">
+      <polygon points="115,32 162,32 139,66 92,66" />
+    </clipPath>
+    <clipPath id="clipBody">
+      <path d="M172 32 L172 156 A52 52 0 0 1 68 156 L68 136 L98 136 L98 156 A22 22 0 0 0 142 156 L142 76 Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clipTop)">
+    <polygon points="115,32 162,32 139,66 92,66" fill="url(#topBase)" />
+    <polygon points="115,32 162,32 148,49 104,49" fill="#FFFFFF" fill-opacity="0.16" />
+    <polygon points="124,49 152,49 139,66 112,66" fill="#1E1B4B" fill-opacity="0.28" />
+    <line
+      x1="104"
+      y1="49"
+      x2="152"
+      y2="49"
+      stroke="#FFFFFF"
+      stroke-opacity="0.25"
+      stroke-width="0.9"
+    />
+  </g>
+  <polygon
+    points="115,32 162,32 139,66 92,66"
+    stroke="#FFFFFF"
+    stroke-opacity="0.22"
+    stroke-width="1"
+  />
+  <g clip-path="url(#clipBody)">
+    <path
+      d="M172 32 L172 156 A52 52 0 0 1 68 156 L68 136 L98 136 L98 156 A22 22 0 0 0 142 156 L142 76 Z"
+      fill="url(#bodyBase)"
+    />
+    <path
+      d="M172 32 L156 56 L156 160 C156 178 142 192 122 195 L122 180 C136 178 142 168 142 156 L142 76 Z"
+      fill="url(#stemHighlight)"
+    />
+    <path
+      d="M68 136 L98 136 C98 168 122 184 156 196 L132 212 C88 206 68 182 68 156 Z"
+      fill="url(#ribbonCyan)"
+    />
+    <path
+      d="M172 62 C164 112 154 154 128 182 C110 201 92 206 78 204 L118 214 C156 212 176 184 176 150 Z"
+      fill="url(#ribbonPink)"
+    />
+    <path
+      d="M172 68 C162 126 146 168 102 198"
+      stroke="#FFFFFF"
+      stroke-opacity="0.32"
+      stroke-width="1.1"
+      fill="none"
+    />
+    <path
+      d="M84 136 C86 172 112 192 150 198"
+      stroke="#FFFFFF"
+      stroke-opacity="0.28"
+      stroke-width="1.1"
+      fill="none"
+    />
+  </g>
+  <path
+    d="M172 32 L172 156 A52 52 0 0 1 68 156 L68 136 L98 136 L98 156 A22 22 0 0 0 142 156 L142 76 Z"
+    stroke="#FFFFFF"
+    stroke-opacity="0.22"
+    stroke-width="1"
+  />
+</svg>

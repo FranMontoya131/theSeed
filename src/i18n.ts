@@ -1,4 +1,4 @@
-/** El español vive en la raíz (`/blog/`) y el inglés bajo `/en/` (`/en/blog/`). */
+/** El español vive en la raíz (`/proyectos/…`) y el inglés bajo `/en/` (`/en/proyectos/…`). */
 export const LANGS = ['es', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'es';
@@ -6,10 +6,9 @@ export const DEFAULT_LANG: Lang = 'es';
 const es = {
   langName: 'Español',
   locale: 'es_SV',
-  siteDescription: 'Un blog personal y un lugar donde crecen mis proyectos.',
+  siteDescription: 'Mi sitio personal: proyectos, experiencia y educación.',
   skip: 'Saltar al contenido',
   mainNav: 'Principal',
-  home: 'Inicio',
   blog: 'Blog',
   projects: 'Proyectos',
   darkTheme: 'Tema oscuro',
@@ -17,24 +16,39 @@ const es = {
   newTab: 'se abre en una pestaña nueva',
   hello: ['¡Hola', '!'],
   iAm: 'Soy',
-  tagline: 'Construyo productos web, y aquí cuento cómo.',
+  /** `\u2060` evita que las rayas queden sueltas al final o al inicio de una línea. */
+  tagline:
+    'Construyo soluciones web —\u2060desde proyectos simples hasta sistemas robustos\u2060— con JavaScript',
   photoOf: 'Foto de',
   seeProjects: 'Ver proyectos',
-  readBlog: 'Leer el blog',
-  featuredProjects: 'Proyectos destacados',
-  allProjects: 'Ver todos los proyectos',
   latestPosts: 'Últimas entradas',
   allPosts: 'Ver todo el blog',
-  about: 'Sobre este sitio',
-  bio: 'Documento mis proyectos: qué problema resuelven, cómo los construí y qué aprendí, incluidos los errores.',
   blogDescription: 'Notas, ideas y aprendizajes.',
   aboutMe: 'Sobre mí',
-  aboutMeDescription: 'Quién soy y resumen de mi experiencia laboral y educación.',
-  /** Los años de experiencia van entre las dos partes. */
-  aboutMeIntro: [
-    'Me dedico al desarrollo frontend, me encanta JavaScript y tengo',
-    'años de experiencia. En este blog comparto notas, ideas y lo que aprendo al construir productos web.',
-  ],
+  contact: 'Contacto',
+  contactTitle: '¿Tienes una idea? Hablemos',
+  contactText:
+    'Cuéntame qué quieres construir, sea un proyecto simple o un sistema robusto. También me encanta conectar con otras personas que crean productos web.',
+  contactMe: 'Contáctame',
+  connectOn: 'Conectar en',
+  viewCv: 'Ver CV',
+  email: 'Correo',
+  phone: 'Teléfono',
+  print: 'Imprimir o guardar PDF',
+  options: 'Opciones',
+  actions: 'Acciones',
+  social: 'Social',
+  viewInThisLanguage: 'Ver en español',
+  goToSite: 'Ir al sitio web',
+  palette: 'Paleta de comandos',
+  paletteHint: ['Presiona', 'para abrir la paleta de comandos'],
+  searchCommand: 'Buscar un comando…',
+  noResults: 'Sin resultados.',
+  navigate: 'navegar',
+  select: 'elegir',
+  close: 'cerrar',
+  aboutMeIntro:
+    'Salvadoreño de nacimiento y programador por vocación. Me encanta aprender cosas nuevas para construir soluciones prácticas, disfruto tanto resolver un problema simple como levantar una arquitectura robusta. Aprovecho la IA todos los días, pero aprendí a programar antes de que existiera y no pienso soltar el código.',
   experience: 'Experiencia laboral',
   experienceSummary:
     'Trabajo en desarrollo web desde 2018. Empecé con PHP y Laravel, luego trabajé con sitios serverless utilizando Angular y Firebase. Actualmente trabajo con React y TypeScript.',
@@ -44,8 +58,8 @@ const es = {
   remote: 'En remoto',
   education: 'Educación',
   skills: 'Aptitudes',
+  technologies: 'Tecnologías',
   agile: 'Desarrollo ágil',
-  projectsDescription: 'Proyectos personales en los que trabajo.',
   empty: 'Todavía no hay nada por aquí.',
   code: 'Código',
   demo: 'Demo',
@@ -60,10 +74,9 @@ const es = {
 const en: typeof es = {
   langName: 'English',
   locale: 'en_US',
-  siteDescription: 'A personal blog and a place where my projects grow.',
+  siteDescription: 'My personal site: projects, experience and education.',
   skip: 'Skip to content',
   mainNav: 'Main',
-  home: 'Home',
   blog: 'Blog',
   projects: 'Projects',
   darkTheme: 'Dark theme',
@@ -71,23 +84,38 @@ const en: typeof es = {
   newTab: 'opens in a new tab',
   hello: ['Hello', '!'],
   iAm: "I'm",
-  tagline: 'I build web products, and here I share how.',
+  tagline:
+    'I build web solutions —\u2060from simple projects to robust systems\u2060— with JavaScript',
   photoOf: 'Photo of',
   seeProjects: 'View projects',
-  readBlog: 'Read the blog',
-  featuredProjects: 'Featured projects',
-  allProjects: 'View all projects',
   latestPosts: 'Latest posts',
   allPosts: 'View all posts',
-  about: 'About this site',
-  bio: 'I document my projects: the problem they solve, how I built them and what I learned, mistakes included.',
   blogDescription: 'Notes, ideas and lessons learned.',
   aboutMe: 'About me',
-  aboutMeDescription: 'Who I am and a summary of my work experience and education.',
-  aboutMeIntro: [
-    'I work in frontend development, I love JavaScript and I have',
-    'years of experience. On this blog I share notes, ideas and what I learn while building web products.',
-  ],
+  contact: 'Contact',
+  contactTitle: "Got an idea? Let's talk",
+  contactText:
+    'Tell me what you want to build, whether it is a simple project or a robust system. I also love connecting with other people who create web products.',
+  contactMe: 'Contact me',
+  connectOn: 'Connect on',
+  viewCv: 'View CV',
+  email: 'Email',
+  phone: 'Phone',
+  print: 'Print or save PDF',
+  options: 'Options',
+  actions: 'Actions',
+  social: 'Social',
+  viewInThisLanguage: 'View in English',
+  goToSite: 'Go to website',
+  palette: 'Command palette',
+  paletteHint: ['Press', 'to open the command palette'],
+  searchCommand: 'Search for a command…',
+  noResults: 'No results.',
+  navigate: 'navigate',
+  select: 'select',
+  close: 'close',
+  aboutMeIntro:
+    'Salvadoran by birth and programmer by vocation. I love learning new things to build practical solutions, and I enjoy solving a simple problem as much as building a robust architecture. I use AI every day, but I learned to code before it existed and I have no plans to let go of the code.',
   experience: 'Work experience',
   experienceSummary:
     'I have worked in web development since 2018. I started with PHP and Laravel, then worked on serverless websites using Angular and Firebase. I currently work with React and TypeScript.',
@@ -97,8 +125,8 @@ const en: typeof es = {
   remote: 'Remote',
   education: 'Education',
   skills: 'Skills',
+  technologies: 'Technologies',
   agile: 'Agile development',
-  projectsDescription: 'Personal projects I am working on.',
   empty: 'Nothing here yet.',
   code: 'Code',
   demo: 'Demo',
@@ -119,7 +147,7 @@ export function useI18n({ pathname }: URL) {
 
 export const textsFor = (lang: Lang) => ui[lang];
 
-/** `path` es la ruta en español, por ejemplo `/blog/`. */
+/** `path` es la ruta en español, por ejemplo `/#proyectos`. */
 export const localePath = (lang: Lang, path: string) =>
   lang === DEFAULT_LANG ? path : `/${lang}${path}`;
 

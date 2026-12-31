@@ -15,10 +15,20 @@
     "preview": "astro preview",
     "preview:cloudflare": "yarn build && wrangler dev",
     "deploy": "yarn build && wrangler deploy",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "wrangler": "^4.177.0"
   },
@@ -29,5 +39,8 @@
   },
   "resolutions": {
     "sharp": "0.35.5"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
   }
 }

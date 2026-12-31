@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/** Icono de trazo de 24x24: el dibujo va dentro. */
+interface Props extends HTMLAttributes<'svg'> {
+  size?: number;
+}
+
+const { size = 20, ...attrs } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  {...attrs}
+>
+  <slot />
+</svg>

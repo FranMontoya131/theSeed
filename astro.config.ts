@@ -1,7 +1,9 @@
 import { rename, rmdir } from 'node:fs/promises';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
+  vite: { plugins: [tailwindcss()] },
   integrations: [
     {
       // Cloudflare busca `en/404.html`, pero Astro genera `en/404/index.html`.
@@ -20,12 +22,30 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Roboto',
-      cssVariable: '--font-roboto',
+      name: 'Plus Jakarta Sans',
+      cssVariable: '--astro-font-display',
+      weights: ['200 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Inter',
+      cssVariable: '--astro-font-body',
       weights: ['100 900'],
       styles: ['normal', 'italic'],
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--astro-font-mono',
+      weights: ['100 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['monospace'],
     },
   ],
   markdown: {

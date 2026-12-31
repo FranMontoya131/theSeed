@@ -15,14 +15,14 @@
 
 ## 🎯 Propósito
 
-Este es el código de mi sitio personal y blog, hecho con Astro. Aquí documento mis proyectos: qué problema resuelven, cómo los construí y qué aprendí.
+Este es el código de mi sitio personal, una landing page hecha con Astro. Aquí documento mis proyectos: qué problema resuelven, cómo los construí y qué aprendí.
 
 El código es abierto para que veas cómo trabajo, no solo el resultado final.
 
 ## 🧭 Qué encontrarás
 
 - 🛠️ **Proyectos:** el problema, las decisiones y el resultado
-- ✍️ **Blog:** lo que aprendo, incluidos los errores
+- ✍️ **Blog:** lo que aprendo, incluidos los errores (desactivado por ahora; se activa con `BLOG_ENABLED` en `src/site.ts`)
 - 📄 **CV:** en web y en PDF
 - 🔗 **Contacto:** LinkedIn y redes
 
@@ -55,12 +55,12 @@ Abre `http://localhost:4321` en tu navegador.
 
 `main` siempre refleja lo que está publicado. Cada cambio nace en una rama corta y llega por pull request:
 
-| Rama | Uso |
-|---|---|
-| `feat/` | Funciones nuevas |
-| `fix/` | Correcciones |
+| Rama       | Uso                   |
+| ---------- | --------------------- |
+| `feat/`    | Funciones nuevas      |
+| `fix/`     | Correcciones          |
 | `content/` | Artículos y proyectos |
-| `chore/` | Configuración |
+| `chore/`   | Configuración         |
 
 ---
 

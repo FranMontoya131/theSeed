@@ -1,0 +1,234 @@
+---
+import { LANGS, localePath, textsFor, translatePath, useI18n } from '@/i18n';
+import { AUTHOR, SOCIAL } from '@/site';
+
+const { lang, t } = useI18n(Astro.url);
+const other = LANGS.find((item) => item !== lang)!;
+
+const key =
+  'inline-block min-w-[1.4rem] rounded-sm bg-cv-tag px-[0.35rem] py-[0.1rem] text-center font-cv-mono text-xs leading-[1.4] text-cv-soft';
+
+const groups = [
+  {
+    id: 'acciones',
+    label: t.actions,
+    items: [
+      { label: t.print, action: 'print', shortcut: 'P' },
+      { label: t.changeTheme, action: 'theme' },
+      {
+        label: textsFor(other).viewInThisLanguage,
+        href: translatePath(Astro.url.pathname, other),
+        lang: other,
+      },
+      { label: t.goToSite, href: localePath(lang, '/') },
+    ],
+  },
+  {
+    id: 'social',
+    label: t.social,
+    items: [
+      { label: t.email, href: `mailto:${AUTHOR.email}` },
+      ...SOCIAL.map(({ label, href }) => ({ label, href, external: true })),
+    ],
+  },
+];
+---
+
+<button
+  class="no-print fixed bottom-0 left-0 hidden w-full cursor-pointer border-t border-cv-line bg-cv-bar px-4 py-2 text-xs leading-normal text-cv-muted focus-visible:-outline-offset-2 md:block"
+  type="button"
+  data-palette-open
+  aria-haspopup="dialog"
+>
+  <span>
+    {t.paletteHint[0]}{' '}
+    <kbd class={key} data-mod>
+      Ctrl
+    </kbd>{' '}
+    <kbd class={key}>K</kbd> {t.paletteHint[1]}
+  </span>
+</button>
+
+<dialog
+  class="no-print m-auto mt-[15vh] w-[min(32rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-cv-control bg-surface text-cv-ink shadow-modal backdrop:bg-black/30"
+  data-palette
+  aria-label={t.palette}
+>
+  {/* Con menos de 16px, iOS amplía la página al enfocar. */}
+  <input
+    class="w-full border-b border-cv-line p-4 text-base leading-normal outline-none placeholder:text-cv-muted"
+    type="text"
+    role="combobox"
+    aria-expanded="true"
+    aria-controls="comandos"
+    aria-autocomplete="list"
+    aria-label={t.searchCommand}
+    placeholder={t.searchCommand}
+    autocomplete="off"
+    spellcheck="false"
+    autofocus
+  />
+  <div
+    class="max-h-[50vh] overflow-y-auto px-2"
+    id="comandos"
+    role="listbox"
+    aria-label={t.palette}
+  >
+    {groups.map((group) => (
+      <div role="group" aria-labelledby={`grupo-${group.id}`}>
+        <p class="px-2 pt-3 pb-1 text-xs leading-[1.55] text-cv-muted" id={`grupo-${group.id}`}>
+          {group.label}
+        </p>
+        {group.items.map((item, index) => {
+          const option = {
+            class:
+              'flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-[0.6rem] text-left text-sm leading-[1.4] aria-selected:bg-cv-hover',
+            id: `comando-${group.id}-${index}`,
+            role: 'option',
+            tabindex: -1,
+            'aria-selected': 'false',
+          } as const;
+          return 'href' in item ? (
+            <a
+              {...option}
+              href={item.href}
+              lang={'lang' in item ? item.lang : undefined}
+              target={'external' in item ? '_blank' : undefined}
+              rel={'external' in item ? 'me noopener' : undefined}
+            >
+              {item.label}
+            </a>
+          ) : (
+            <button
+              {...option}
+              type="button"
+              data-print={item.action === 'print'}
+              data-theme-command={item.action === 'theme'}
+            >
+              {item.label}
+              {'shortcut' in item && (
+                <span aria-hidden="true">
+                  <kbd class={key} data-mod>
+                    Ctrl
+                  </kbd>{' '}
+                  <kbd class={key}>{item.shortcut}</kbd>
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+  <p class="px-4 text-sm not-empty:py-5" role="status" data-empty={t.noResults}></p>
+  <footer class="mt-1 flex flex-wrap gap-x-5 gap-y-2 border-t border-cv-line px-4 py-[0.6rem] text-xs leading-[1.55] text-cv-muted">
+    <span>
+      <kbd class={key}>↑</kbd> <kbd class={key}>↓</kbd> {t.navigate}
+    </span>
+    <span>
+      <kbd class={key}>↵</kbd> {t.select}
+    </span>
+    <span>
+      <kbd class={key}>Esc</kbd> {t.close}
+    </span>
+  </footer>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-palette]')!;
+  const input = dialog.querySelector('input')!;
+  const empty = dialog.querySelector<HTMLElement>('[data-empty]')!;
+  const options = [...dialog.querySelectorAll<HTMLElement>('[role="option"]')];
+  const groups = [...dialog.querySelectorAll<HTMLElement>('[role="group"]')];
+
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+    for (const key of document.querySelectorAll('[data-mod]')) key.textContent = '⌘';
+  }
+
+  // Sin tildes ni mayúsculas: "ingles" encuentra "inglés".
+  const normalize = (text: string) =>
+    text
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLowerCase();
+  const visible = () => options.filter((option) => !option.hidden);
+
+  let selected: HTMLElement | undefined;
+  const select = (option?: HTMLElement) => {
+    selected?.setAttribute('aria-selected', 'false');
+    selected = option;
+    if (option) {
+      option.setAttribute('aria-selected', 'true');
+      option.scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', option.id);
+    } else {
+      input.removeAttribute('aria-activedescendant');
+    }
+  };
+
+  const filter = () => {
+    const query = normalize(input.value.trim());
+    for (const option of options) {
+      option.hidden = !normalize(option.textContent ?? '').includes(query);
+    }
+    for (const group of groups) {
+      group.hidden = !group.querySelector('[role="option"]:not([hidden])');
+    }
+    const [first] = visible();
+    empty.textContent = first ? '' : empty.dataset.empty!;
+    select(first);
+  };
+
+  const open = () => {
+    input.value = '';
+    dialog.showModal();
+    filter();
+  };
+
+  document.querySelector('[data-palette-open]')!.addEventListener('click', open);
+
+  document.addEventListener('keydown', (event) => {
+    if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return;
+    if (event.key.toLowerCase() !== 'k') return;
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    else open();
+  });
+
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (event) => {
+    // Durante la composición de un carácter, Enter solo lo confirma.
+    if (event.isComposing) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      selected?.click();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const items = visible();
+      if (items.length === 0) return;
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      select(items[(items.indexOf(selected!) + step + items.length) % items.length]);
+    }
+  });
+
+  for (const option of options) {
+    option.addEventListener('pointermove', () => option !== selected && select(option));
+    option.addEventListener('click', () => dialog.close());
+  }
+
+  // El fondo oscurecido pertenece al propio `dialog`: un clic en él lo cierra.
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    const { clientX: x, clientY: y } = event;
+    if (x < left || x > right || y < top || y > bottom) dialog.close();
+  });
+
+  for (const button of document.querySelectorAll('[data-print]')) {
+    button.addEventListener('click', () => window.print());
+  }
+
+  dialog
+    .querySelector('[data-theme-command]')!
+    .addEventListener('click', () => document.dispatchEvent(new Event('theme:toggle')));
+</script>

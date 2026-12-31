@@ -1,156 +1,256 @@
+@import 'tailwindcss';
+
+/* El tema se elige con el interruptor del menú, no con la preferencia del sistema. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
- * Paleta de marca. Los componentes usan los tokens semánticos, nunca estos colores.
- * Azules (calma, confianza): fondo, texto y enlaces; ocupan casi toda la página.
- * Ámbar y naranja (energía, acción): solo acentos. Sobre fondo claro no
- * tienen contraste para texto; úsalos como relleno con texto --on-action.
+ * Sistema "Tech-Human Bento": oscuro por defecto, con una variante clara derivada.
+ * Cada color trae sus dos versiones con light-dark(), así que casi nunca hace falta `dark:`.
+ * El violeta de acción no tiene contraste para texto sobre fondo oscuro: usa `link`.
  */
-:root {
-  --sky: #8ecae6;
-  --blue: #219ebc;
-  --navy: #023047;
-  --amber: #ffb703;
-  --orange: #fb8500;
+@theme {
+  --breakpoint-nav: 52rem;
+  --breakpoint-wide: 60rem;
 
-  color-scheme: light dark;
-  --bg: light-dark(#f6fbfd, #011d2c);
-  --surface: light-dark(#e4f2f8, var(--navy));
-  --text: light-dark(var(--navy), #e4f2f8);
-  --muted: light-dark(#41616f, #9dbfd0);
-  --link: light-dark(#126782, var(--sky));
-  --border: light-dark(#c3dfeb, #0f4a66);
-  --control: light-dark(#1b86a0, var(--blue));
-  --accent: light-dark(var(--orange), var(--amber));
-  /* Naranja y ámbar con contraste suficiente para texto. */
-  --highlight: light-dark(color-mix(in srgb, var(--orange) 60%, var(--navy)), var(--amber));
-  --action: var(--amber);
-  --action-hover: var(--orange);
-  --on-action: var(--navy);
+  --color-canvas: light-dark(#f8f9fa, #0a0a0f);
+  --color-surface: light-dark(#ffffff, #13131a);
+  --color-elevated: light-dark(#eceef3, #1e1e2a);
+  --color-glass: light-dark(rgb(255 255 255 / 0.8), rgb(19 19 26 / 0.72));
+  --color-ink: light-dark(#0f172a, #f8fafc);
+  --color-muted: light-dark(#475569, #94a3b8);
+  --color-link: light-dark(#6d28d9, #a78bfa);
+  --color-line: light-dark(rgb(15 23 42 / 0.1), rgb(255 255 255 / 0.08));
+  --color-control: light-dark(rgb(15 23 42 / 0.2), rgb(255 255 255 / 0.14));
+  --color-active: rgb(124 58 237 / 0.55);
+  --color-action: #7c3aed;
+  --color-action-hover: #6d28d9;
+  --color-cyan: light-dark(#0e7490, #06b6d4);
+  --color-pink: light-dark(#db2777, #ec4899);
+  --color-online: #22c55e;
+  --color-online-glow: rgb(34 197 94 / 0.35);
+
+  /* Paleta del CV: monocroma en claro; en oscuro, la del sitio. Al imprimir siempre es clara. */
+  --color-cv-page: light-dark(#ffffff, #0a0a0f);
+  --color-cv-ink: light-dark(#111111, #f8fafc);
+  --color-cv-soft: light-dark(#444444, #cbd5e1);
+  --color-cv-muted: light-dark(#666666, #94a3b8);
+  --color-cv-subtle: light-dark(#777777, #94a3b8);
+  --color-cv-tag: light-dark(#eeeeee, #1e1e2a);
+  --color-cv-skill: light-dark(#444444, rgb(167 139 250 / 0.16));
+  --color-cv-hover: light-dark(#f3f4f6, #1e1e2a);
+  --color-cv-bar: light-dark(#fdfdfd, #13131a);
+  --color-cv-line: light-dark(#eeeeee, rgb(255 255 255 / 0.08));
+  --color-cv-card: light-dark(#f2f2f2, rgb(255 255 255 / 0.08));
+  --color-cv-control: light-dark(#e5e7eb, rgb(255 255 255 / 0.14));
+  --color-cv-control-hover: light-dark(#cccccc, rgb(124 58 237 / 0.55));
+  --color-cv-active: light-dark(#00bc46, #22c55e);
+
+  --background-image-brand: linear-gradient(
+    90deg,
+    light-dark(#db2777, #ec4899),
+    light-dark(#7c3aed, #8b5cf6) 50%,
+    light-dark(#0891b2, #06b6d4)
+  );
+  --background-image-mockup: linear-gradient(135deg, #6366f1, #ec4899 50%, #06b6d4);
+  --background-image-glow: radial-gradient(
+    circle at top right,
+    rgb(124 58 237 / 0.15),
+    transparent 60%
+  );
+  --background-image-halo: radial-gradient(closest-side, rgb(124 58 237 / 0.28), transparent);
+  --background-image-dots: radial-gradient(
+    circle,
+    light-dark(#0f172a, #f8fafc) 1px,
+    transparent 1.5px
+  );
+
+  --font-cv: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-cv-mono: Menlo, Monaco, 'Lucida Console', 'Courier New', monospace;
+
+  --text-hero: clamp(2.5rem, 5vw, 4.5rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.03em;
+  --text-title: clamp(1.875rem, 3.5vw, 3rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.025em;
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: 1.3;
+  --text-subtitle--letter-spacing: -0.015em;
+
+  --spacing-section: clamp(5rem, 10vw, 8rem);
+  --spacing-card: clamp(1.5rem, 2.5vw, 2rem);
+
+  --radius-box: 14px;
+  --radius-card: 20px;
+  --radius-photo: 28px;
+
+  --shadow-card: 0 8px 30px light-dark(rgb(15 23 42 / 0.06), rgb(0 0 0 / 0.35));
+  --shadow-nav: 0 10px 40px -10px light-dark(rgb(15 23 42 / 0.18), rgb(0 0 0 / 0.6));
+  --shadow-accent: 0 0 28px rgb(124 58 237 / 0.35);
+  --shadow-frame: 0 24px 60px -12px rgb(0 0 0 / 0.65);
+  --shadow-modal: 0 16px 48px rgb(0 0 0 / 0.14);
+
+  --default-transition-duration: 280ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-float: float 5s ease-in-out infinite alternate;
+  --animate-ping-ring: ping-ring 2s ease-out infinite;
+
+  @keyframes float {
+    to {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes ping-ring {
+    from {
+      box-shadow: 0 0 0 0 var(--color-online-glow);
+    }
+
+    to {
+      box-shadow: 0 0 0 9px transparent;
+    }
+  }
 }
 
-/* Sin data-theme (sin JavaScript) manda la preferencia del sistema. */
-:root[data-theme='light'] {
-  color-scheme: light;
+/* Astro define estas variables al cargar las fuentes (astro.config.ts). */
+@theme inline {
+  --font-display: var(--astro-font-display);
+  --font-body: var(--astro-font-body);
+  --font-mono: var(--astro-font-mono);
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
+@layer base {
+  :root {
+    /* Alto aproximado del encabezado flotante; en móvil el menú ocupa una segunda fila. */
+    --header-height: 8.25rem;
+    --focus-color: var(--color-link);
+    color-scheme: dark;
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+
+    @variant nav {
+      --header-height: 5rem;
+    }
+
+    @variant motion-safe {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-action text-white;
+  }
+
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* Texto que viene de Markdown, donde no se pueden escribir clases. */
+@layer components {
+  .prose {
+    :where(h1, h2, h3) {
+      @apply mt-[0.83em] mb-[0.83em] heading;
+    }
+
+    :where(h1) {
+      @apply text-title;
+    }
+
+    :where(h2) {
+      @apply text-2xl leading-[1.15] tracking-[-0.025em];
+    }
+
+    :where(h3) {
+      @apply text-subtitle font-semibold;
+    }
+
+    :where(p, ul, ol, pre, blockquote) {
+      @apply my-4;
+    }
+
+    :where(ul) {
+      @apply list-disc pl-10;
+    }
+
+    :where(ol) {
+      @apply list-decimal pl-10;
+    }
+
+    :where(a) {
+      @apply text-link underline underline-offset-[0.2em] hover:decoration-2;
+    }
+
+    :where(pre) {
+      @apply overflow-x-auto rounded-box border border-line p-5;
+    }
+
+    :where(code) {
+      @apply font-mono;
+    }
+
+    :where(:not(pre) > code) {
+      @apply rounded-lg bg-elevated px-[0.35em] py-[0.1em] text-[0.9em];
+    }
+
+    :where(blockquote) {
+      @apply border-l-2 border-action pl-5 text-muted;
+    }
+  }
 }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg);
-  color: var(--text);
-  font: 1.0625rem/1.65 var(--font-roboto);
+@utility wrapper {
+  @apply mx-auto w-full max-w-[1200px] px-[clamp(1.25rem,4vw,2.5rem)];
 }
 
-main {
-  flex: 1;
+@utility heading {
+  @apply font-display font-bold text-balance;
+  word-spacing: 0.06em;
 }
 
-.container {
-  width: 100%;
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
+/* Tarjeta Bento. */
+@utility card {
+  @apply rounded-card border border-line bg-surface shadow-card transition-[border-color,translate] hover:border-active hover:bg-glow motion-safe:hover:-translate-y-[3px];
 }
 
-/* Ancho cómodo para leer textos largos. */
-.reading {
-  max-width: 46.5rem;
-  padding-block: 2rem 4rem;
+/* Aparición al entrar en pantalla; sin soporte, el contenido se ve desde el inicio. */
+@utility reveal {
+  @variant motion-safe {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
-h1,
-h2,
-h3 {
-  line-height: 1.2;
-  text-wrap: balance;
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
-a {
-  color: var(--link);
-  text-underline-offset: 0.2em;
+@utility no-print {
+  @media print {
+    display: none !important;
+  }
 }
 
-a:hover {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-}
+@utility print-only {
+  display: none;
 
-:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
-}
-
-::selection {
-  background: var(--amber);
-  color: var(--navy);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-pre {
-  overflow-x: auto;
-  padding: 1rem;
-  border-radius: 0.5rem;
-}
-
-.notice {
-  padding: 0.75rem 1rem;
-  border-left: 4px solid var(--accent);
-  background: var(--surface);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-:not(pre) > code {
-  padding: 0.1em 0.35em;
-  border-radius: 0.25rem;
-  background: var(--surface);
-  font-size: 0.9em;
-}
-
-blockquote {
-  margin-inline: 0;
-  padding-left: 1rem;
-  border-left: 4px solid var(--accent);
-  color: var(--muted);
-}
-
-.button {
-  display: inline-block;
-  padding: 0.55rem 1.35rem;
-  border: 1px solid var(--control);
-  border-radius: 999px;
-  color: var(--link);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: var(--surface);
-}
-
-.button.primary {
-  border-color: transparent;
-  background: var(--action);
-  color: var(--on-action);
-}
-
-.button.primary:hover {
-  background: var(--action-hover);
+  @media print {
+    display: block !important;
+  }
 }

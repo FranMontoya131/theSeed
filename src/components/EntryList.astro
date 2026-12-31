@@ -11,39 +11,21 @@ const { lang, t } = useI18n(Astro.url);
 const { entries } = Astro.props;
 ---
 
-{entries.length === 0 && <p class="muted">{t.empty}</p>}
-<ul>
-  {
-    entries.map(({ entry: { collection, data }, slug, lang: entryLang }) => (
-      <li lang={entryLang}>
-        <a href={localePath(lang, `/${collection}/${slug}/`)}>{data.title}</a>
-        <p>{data.description}</p>
-        <small class="muted" lang={lang}>
-          <FormattedDate date={data.date} />
-          {'status' in data && ` · ${t.status[data.status]}`}
-        </small>
-      </li>
-    ))
-  }
+{entries.length === 0 && <p class="text-muted">{t.empty}</p>}
+<ul class="list-none divide-y divide-line border-b border-line pl-0">
+  {entries.map(({ entry: { collection, data }, slug, lang: entryLang }) => (
+    <li class="py-4" lang={entryLang}>
+      <a
+        class="font-display text-xl font-semibold"
+        href={localePath(lang, `/${collection}/${slug}/`)}
+      >
+        {data.title}
+      </a>
+      <p class="my-1">{data.description}</p>
+      <small class="text-[0.8rem] text-muted" lang={lang}>
+        <FormattedDate date={data.date} />
+        {'status' in data && ` · ${t.status[data.status]}`}
+      </small>
+    </li>
+  ))}
 </ul>
-
-<style>
-  ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  li {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  a {
-    font-size: 1.15rem;
-    font-weight: 600;
-  }
-
-  p {
-    margin: 0.25rem 0;
-  }
-</style>

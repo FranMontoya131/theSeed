@@ -1,79 +1,41 @@
 ---
 import { useI18n } from '@/i18n';
+import Icon from './Icon.astro';
+import Switch from './Switch.astro';
 
 const { t } = useI18n(Astro.url);
 ---
 
-<button
+{/* `dark:` depende del tema, que ya está definido antes de pintar la página. */}
+<Switch
+  as="button"
+  thumb="dark:translate-x-full"
   type="button"
+  role="switch"
   data-theme-toggle
   aria-label={t.darkTheme}
-  aria-pressed="false"
+  aria-checked="true"
   title={t.changeTheme}
   hidden
 >
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-    <g class="sun">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path
-        d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-      ></path>
-    </g>
-    <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
-  </svg>
-</button>
+  <Icon size={16} class="relative text-white transition-colors dark:text-muted">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </Icon>
+  <Icon size={16} class="relative transition-colors dark:text-white">
+    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+  </Icon>
+</Switch>
 
 <script>
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
   if (button) {
-    const update = () =>
-      button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    const update = () => button.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
     update();
     new MutationObserver(update).observe(root, { attributeFilter: ['data-theme'] });
     button.addEventListener('click', () => document.dispatchEvent(new Event('theme:toggle')));
     button.hidden = false;
   }
 </script>
-
-<style>
-  button {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    border: 1px solid var(--control);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--link);
-    cursor: pointer;
-  }
-
-  button[hidden] {
-    display: none;
-  }
-
-  button:hover {
-    background: var(--surface);
-  }
-
-  svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* Muestra el tema al que se cambia. */
-  .sun,
-  :global([data-theme='dark']) .moon {
-    display: none;
-  }
-
-  :global([data-theme='dark']) .sun {
-    display: inline;
-  }
-</style>

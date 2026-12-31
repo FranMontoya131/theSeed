@@ -1,0 +1,39 @@
+---
+/** Aplica el tema guardado y atiende el evento `theme:toggle`. Va dentro de `<head>`. */
+interface Props {
+  /** Color de la barra del navegador con el tema claro. */
+  light?: string;
+}
+
+const { light = '#f8f9fa' } = Astro.props;
+---
+
+<meta name="theme-color" content="#0a0a0f" data-light={light} />
+<script is:inline>
+  // En línea y antes de pintar la página, para evitar un destello del tema equivocado.
+  (() => {
+    // El diseño es oscuro por defecto; el claro solo se usa si alguien lo eligió.
+    const saved = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return null;
+      }
+    };
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const apply = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      meta.content = theme === 'dark' ? '#0a0a0f' : meta.dataset.light;
+    };
+    apply(saved() === 'light' ? 'light' : 'dark');
+    document.addEventListener('theme:toggle', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Sin almacenamiento, el cambio dura solo esta página.
+      }
+      apply(next);
+    });
+  })();
+</script>

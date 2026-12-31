@@ -15,6 +15,7 @@ const { photo, sizes } = Astro.props;
 ---
 
 <Image
+  class="block aspect-square w-full rounded-photo border border-control object-cover object-top shadow-frame"
   src={photo}
   alt={`${t.photoOf} ${AUTHOR.name}`}
   widths={[240, 360, 480, 720, 960]}
@@ -22,16 +23,3 @@ const { photo, sizes } = Astro.props;
   loading="eager"
   fetchpriority="high"
 />
-
-<style>
-  /* Ocupa el ancho de su contenedor. */
-  img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    border: 4px solid var(--accent);
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: top;
-  }
-</style>

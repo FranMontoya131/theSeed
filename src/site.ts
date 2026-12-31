@@ -5,7 +5,15 @@ export const SITE = {
 
 export const AUTHOR = {
   name: 'Javi',
+  /** Para documentos formales, como el CV. */
+  fullName: 'Francisco Javier Montoya Díaz',
+  email: 'javiermontoya131@gmail.com',
+  phone: '+503 7296-8727',
+  location: 'El Salvador',
 } as const;
+
+/** Con `false`, el CV deja de mostrar la etiqueta "Open to Work". */
+export const OPEN_TO_WORK: boolean = true;
 
 /** `icon` es el trazo de un SVG de 16x16 (Bootstrap Icons, licencia MIT). */
 export const SOCIAL = [
@@ -21,10 +29,30 @@ export const SOCIAL = [
   },
 ] as const;
 
-/** Rutas en español; `label` es la clave del texto en `src/i18n.ts`. */
-export const NAV = [
-  { href: '/', label: 'home' },
-  { href: '/blog/', label: 'blog' },
-  { href: '/proyectos/', label: 'projects' },
-  { href: '/sobre-mi/', label: 'aboutMe' },
-] as const;
+/** Con `false`, el blog desaparece del menú y de la portada, y sus páginas no se generan. */
+export const BLOG_ENABLED: boolean = false;
+
+/**
+ * Secciones del menú: `id` es su ancla en la portada, `label`, la clave del texto en `src/i18n.ts`,
+ * e `icon`, el trazo de un SVG de 24x24.
+ */
+export const NAV = (
+  [
+    {
+      id: 'proyectos',
+      label: 'projects',
+      icon: 'M3 7a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z',
+    },
+    { id: 'blog', label: 'blog', icon: 'M6 3h12v18H6ZM9.5 8h5M9.5 12h5M9.5 16h3' },
+    {
+      id: 'experiencia',
+      label: 'experience',
+      icon: 'M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M12 11.5v2',
+    },
+    {
+      id: 'contacto',
+      label: 'contact',
+      icon: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 7.5l8.5 6 8.5-6',
+    },
+  ] as const
+).filter(({ id }) => id !== 'blog' || BLOG_ENABLED);
