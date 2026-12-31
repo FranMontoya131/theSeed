@@ -126,7 +126,7 @@ const printLinks = [
     )}
   </header>
 
-  <section class="print:mt-4" aria-labelledby="titulo-sobre-mi">
+  <section class="print:mt-3" aria-labelledby="titulo-sobre-mi">
     <h2 class={sectionTitle} id="titulo-sobre-mi">
       {t.aboutMe}
     </h2>
@@ -134,7 +134,7 @@ const printLinks = [
   </section>
 
   {history.map(({ id, heading, items }) => (
-    <section class="print:mt-4" aria-labelledby={`titulo-${id}`}>
+    <section class="print:mt-3" aria-labelledby={`titulo-${id}`}>
       <h2 class={sectionTitle} id={`titulo-${id}`}>
         {heading}
       </h2>
@@ -166,14 +166,14 @@ const printLinks = [
   ))}
 
   {projects.length > 0 && (
-    <section class="print:mt-4" aria-labelledby="titulo-proyectos">
+    <section class="print:mt-3" aria-labelledby="titulo-proyectos">
       <h2 class={sectionTitle} id="titulo-proyectos">
         {t.projects}
       </h2>
       <div class="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         {projects.map(({ entry: { data }, slug, lang: entryLang }) => (
           <article
-            class="flex break-inside-avoid flex-col justify-between gap-3 rounded-lg border border-cv-card bg-surface p-4"
+            class="flex break-inside-avoid flex-col justify-between gap-3 rounded-lg border border-cv-card bg-surface p-4 print:gap-2 print:p-3"
             lang={entryLang}
           >
             <div>
@@ -183,15 +183,15 @@ const printLinks = [
                   href={data.demo ?? data.repo ?? localePath(lang, `/proyectos/${slug}/`)}
                 >
                   {data.title}
+                  {data.status === 'en progreso' && (
+                    <span
+                      class="ml-2 inline-block size-1.5 rounded-full bg-cv-active align-middle"
+                      role="img"
+                      aria-label={t.status[data.status]}
+                      lang={lang}
+                    />
+                  )}
                 </a>
-                {data.status === 'en progreso' && (
-                  <span
-                    class="size-1.5 rounded-full bg-cv-active"
-                    role="img"
-                    aria-label={t.status[data.status]}
-                    lang={lang}
-                  />
-                )}
               </h3>
               <p class="mt-[0.35rem] text-[0.8rem]">{data.description}</p>
             </div>
@@ -206,7 +206,7 @@ const printLinks = [
     </section>
   )}
 
-  <section class="print:mt-4" aria-labelledby="titulo-aptitudes">
+  <section class="print:mt-3" aria-labelledby="titulo-aptitudes">
     <h2 class={sectionTitle} id="titulo-aptitudes">
       {t.skills}
     </h2>

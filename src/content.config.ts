@@ -21,6 +21,9 @@ const proyectos = defineCollection({
     date: z.coerce.date(),
     status: z.enum(['idea', 'en progreso', 'terminado']),
     tags: z.array(z.string()).default([]),
+    /** Etiqueta sobre la imagen de la tarjeta y texto que invita a abrirla. */
+    badge: z.string().optional(),
+    cta: z.string().optional(),
     repo: z.url().optional(),
     demo: z.url().optional(),
     draft: z.boolean().default(false),

@@ -10,15 +10,20 @@ type Props = LocalizedEntry;
 const { lang, t } = useI18n(Astro.url);
 const { entry, slug, lang: entryLang } = Astro.props;
 const { collection, data } = entry;
+const badge = 'badge' in data ? data.badge : collection === 'blog' && data.tags[0];
+const cta = 'cta' in data && data.cta;
 ---
 
 {/* Con un número impar de tarjetas, la primera ocupa todo el ancho. */}
 <li class="@container reveal first:nth-last-[odd]:col-span-full">
   <article class="group relative grid h-full card grid-rows-[auto_1fr] overflow-hidden has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-link @min-[44rem]:grid-cols-[3fr_2fr] @min-[44rem]:grid-rows-none">
     <div class="relative grid aspect-16/10 overflow-hidden bg-mockup px-[10%] pt-[14%]">
-      {collection === 'blog' && data.tags[0] && (
-        <span class="absolute top-4 left-4 rounded-full bg-[#0a0a0f] px-[0.8rem] py-[0.35rem] font-mono text-xs leading-[1.2] font-semibold tracking-[0.12em] text-[#f8fafc] uppercase">
-          {data.tags[0]}
+      {badge && (
+        <span
+          class="absolute top-4 left-4 rounded-full bg-[#0a0a0f] px-[0.8rem] py-[0.35rem] font-mono text-xs leading-[1.2] font-semibold tracking-[0.12em] text-[#f8fafc] uppercase"
+          lang={entryLang}
+        >
+          {badge}
         </span>
       )}
       {/* Ventana de navegador. */}
@@ -62,6 +67,17 @@ const { collection, data } = entry;
         <FormattedDate date={data.date} />
         {'status' in data && ` · ${t.status[data.status]}`}
       </small>
+      {cta && (
+        <p class="mt-4 flex items-center gap-2 font-semibold text-link" aria-hidden="true">
+          {cta}
+          <Icon
+            size={18}
+            class="flex-none transition-transform motion-safe:group-hover:translate-x-1"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </Icon>
+        </p>
+      )}
     </div>
   </article>
 </li>

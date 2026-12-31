@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import AgendaCore from '@/components/AgendaCore.astro';
 import Button from '@/components/Button.astro';
 import { entryPaths, type LocalizedEntry } from '@/entries';
 import { useI18n } from '@/i18n';
@@ -10,35 +11,43 @@ export const getStaticPaths = () => entryPaths('proyectos');
 type Props = LocalizedEntry<'proyectos'>;
 
 const { lang, t } = useI18n(Astro.url);
-const { entry, lang: entryLang } = Astro.props;
+const { entry, slug, lang: entryLang } = Astro.props;
 const { title, description, status, tags, repo, demo } = entry.data;
 const { Content } = await render(entry);
+// Los proyectos con página propia no usan el texto en Markdown.
+const isAgendaCore = slug === 'modular-service-saas';
 ---
 
-<Base title={title} description={description}>
-  {entryLang !== lang && (
-    <p class="rounded-box border border-active bg-surface px-5 py-4">{t.untranslated}</p>
-  )}
-  <article lang={entryLang}>
-    <h1>{title}</h1>
-    <p class="text-muted">
-      {t.status[status]}
-      {tags.length > 0 && ` · ${tags.join(', ')}`}
-    </p>
-    {(repo || demo) && (
-      <p>
-        {demo && (
-          <Button variant="primary" class="text-white no-underline" href={demo}>
-            {t.demo}
-          </Button>
-        )}{' '}
-        {repo && (
-          <Button class="no-underline" href={repo}>
-            {t.code}
-          </Button>
+<Base title={title} description={description} wide={isAgendaCore}>
+  {isAgendaCore ? (
+    <AgendaCore title={title} />
+  ) : (
+    <>
+      {entryLang !== lang && (
+        <p class="rounded-box border border-active bg-surface px-5 py-4">{t.untranslated}</p>
+      )}
+      <article lang={entryLang}>
+        <h1>{title}</h1>
+        <p class="text-muted">
+          {t.status[status]}
+          {tags.length > 0 && ` · ${tags.join(', ')}`}
+        </p>
+        {(repo || demo) && (
+          <p>
+            {demo && (
+              <Button variant="primary" class="text-white no-underline" href={demo}>
+                {t.demo}
+              </Button>
+            )}{' '}
+            {repo && (
+              <Button class="no-underline" href={repo}>
+                {t.code}
+              </Button>
+            )}
+          </p>
         )}
-      </p>
-    )}
-    <Content />
-  </article>
+        <Content />
+      </article>
+    </>
+  )}
 </Base>
