@@ -66,7 +66,7 @@ const es = {
   status: { idea: 'idea', 'en progreso': 'en progreso', terminado: 'terminado' },
   untranslated: 'Este contenido todavía no está traducido; se muestra en inglés.',
   notFound: 'Página no encontrada',
-  notFoundText: 'Aquí no ha crecido nada todavía.',
+  notFoundText: 'Esta página no existe o cambió de dirección.',
   backHome: 'Volver al inicio',
 };
 
@@ -133,7 +133,7 @@ const en: typeof es = {
   status: { idea: 'idea', 'en progreso': 'in progress', terminado: 'finished' },
   untranslated: 'This content has not been translated yet, so it is shown in Spanish.',
   notFound: 'Page not found',
-  notFoundText: 'Nothing has grown here yet.',
+  notFoundText: 'This page does not exist or has moved.',
   backHome: 'Back to home',
 };
 

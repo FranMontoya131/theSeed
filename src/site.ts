@@ -1,6 +1,6 @@
 // Los textos traducibles están en src/i18n.ts.
 export const SITE = {
-  name: 'Semillero',
+  name: 'Javier Montoya',
 } as const;
 
 export const AUTHOR = {

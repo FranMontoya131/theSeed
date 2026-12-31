@@ -3,9 +3,10 @@ import CommandPalette from '@/components/CommandPalette.astro';
 import Cv from '@/components/Cv.astro';
 import Icon from '@/components/Icon.astro';
 import LangSwitch from '@/components/LangSwitch.astro';
+import Logo from '@/components/Logo.astro';
 import ThemeScript from '@/components/ThemeScript.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
-import { langPaths, useI18n } from '@/i18n';
+import { langPaths, localePath, useI18n } from '@/i18n';
 import { AUTHOR } from '@/site';
 import '@/styles/global.css';
 
@@ -31,6 +32,14 @@ const { lang, t } = useI18n(Astro.url);
     <meta name="description" content={t.tagline} />
   </head>
   <body class="bg-cv-page font-cv-mono text-sm leading-[1.55] text-cv-muted [-webkit-print-color-adjust:exact] [print-color-adjust:exact]">
+    <a
+      class="no-print absolute top-4 left-[max(1.5rem,calc(50%-350px+1.5rem))]"
+      href={localePath(lang, '/')}
+      aria-label={t.goToSite}
+      title={t.goToSite}
+    >
+      <Logo size={36} />
+    </a>
     <nav
       class="no-print absolute top-4 right-[max(1.5rem,calc(50%-350px+1.5rem))] flex items-center gap-2"
       aria-label={t.options}

@@ -8,6 +8,7 @@ import Logo from '@/components/Logo.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import ThemeScript from '@/components/ThemeScript.astro';
 import ThemeToggle from '@/components/ThemeToggle.astro';
+import Wordmark from '@/components/Wordmark.astro';
 import { LANGS, localePath, translatePath, useI18n } from '@/i18n';
 import { NAV, SITE } from '@/site';
 
@@ -67,8 +68,16 @@ const isCurrent = (id: string) => path.startsWith(`/${id}/`);
     <header class="pointer-events-none sticky top-0 z-2 wrapper pt-3">
       {/* En móvil, el menú pasa a su propia fila. */}
       <div class="pointer-events-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-card border border-control bg-glass px-3 py-[0.6rem] shadow-nav backdrop-blur-[14px] nav:grid nav:grid-cols-[1fr_auto_1fr] nav:rounded-full">
-        <a class="flex" href={localePath(lang, '/')} aria-label={SITE.name}>
-          <Logo size={40} />
+        <a
+          class="flex items-center gap-2 nav:justify-self-start"
+          href={localePath(lang, '/')}
+          aria-label={SITE.name}
+        >
+          {/* Donde el nombre no cabe junto al menú, queda solo la J. */}
+          <Logo class="min-[26rem]:max-nav:hidden wide:hidden" size={40} />
+          <span class="font-display text-[1.35rem] leading-10 font-bold max-[26rem]:hidden nav:max-wide:hidden">
+            <Wordmark id="logo-menu" name={SITE.name} />
+          </span>
         </a>
         <nav
           class="order-1 flex w-full justify-around nav:order-none nav:w-auto nav:gap-1"
@@ -104,8 +113,8 @@ const isCurrent = (id: string) => path.startsWith(`/${id}/`);
     </main>
     <footer class="border-t border-line text-[0.9rem] text-muted">
       <div class="wrapper flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-6">
-        <span>
-          © {new Date().getFullYear()} {SITE.name}
+        <span class="flex items-center gap-2">
+          <Logo id="logo-pie" size={24} />© {new Date().getFullYear()} {SITE.name}
         </span>
         <SocialLinks />
       </div>

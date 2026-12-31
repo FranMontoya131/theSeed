@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/favicon.svg" width="96" alt="Logo de Javier Montoya" />
+
 # 👋 Hola, soy Javi
 
 ### Construyo productos web, y aquí cuento cómo.

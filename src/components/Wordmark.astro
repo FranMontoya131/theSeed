@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+
+/** Un nombre cuya J inicial es el logo. Los lectores de pantalla leen el nombre completo. */
+interface Props {
+  /** Debe empezar con J. */
+  name: string;
+  /** Prefijo de los degradados del logo, único en la página. */
+  id?: string;
+  /** Clases del resto del nombre. */
+  textClass?: string;
+}
+
+const { name, id, textClass } = Astro.props;
+---
+
+{/* Con flex, el espacio del código entre la J y el resto no se ve. */}
+{/* La J baja de la línea base para sobresalir lo mismo por arriba que por abajo de las mayúsculas. */}
+<span class="whitespace-nowrap">
+  <span class="sr-only">{name}</span>
+  <span class="inline-flex items-baseline" aria-hidden="true">
+    <Logo id={id} tight class="mr-[0.06em] relative top-[0.17em] h-[1.05em] w-auto flex-none" />
+    <span class={textClass}>{name.slice(1)}</span>
+  </span>
+</span>
