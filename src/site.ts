@@ -5,7 +5,7 @@ export const SITE = {
    * URL pública, por ejemplo `https://tu-dominio.com`. Mientras esté vacía no se generan
    * las URLs canónicas, el sitemap, los datos estructurados ni la imagen para compartir.
    */
-  url: '',
+  url: 'https://jmontoya.app',
 } as const;
 
 export const AUTHOR = {
