@@ -66,27 +66,27 @@ const isCurrent = (id: string) => path.startsWith(`/${id}/`);
     </Button>
     {/* Solo la barra recibe clics: a los lados se puede usar la página. */}
     <header class="pointer-events-none sticky top-0 z-2 wrapper pt-3">
-      {/* En móvil, el menú pasa a su propia fila. */}
-      <div class="pointer-events-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-card border border-control bg-glass px-3 py-[0.6rem] shadow-nav backdrop-blur-[14px] nav:grid nav:grid-cols-[1fr_auto_1fr] nav:rounded-full">
+      {/* El vidrio va en `before`: un `backdrop-blur` aquí impediría fijar el menú al pie de la pantalla. */}
+      <div class="pointer-events-auto relative flex items-center justify-between gap-x-3 rounded-full px-3 py-[0.6rem] before:absolute before:inset-0 before:-z-1 before:rounded-full before:border before:border-control before:bg-glass before:shadow-nav before:backdrop-blur-[14px] nav:grid nav:grid-cols-[1fr_auto_1fr] nav:gap-x-6">
         <a
           class="flex items-center gap-2 nav:justify-self-start"
           href={localePath(lang, '/')}
           aria-label={SITE.name}
         >
           {/* Donde el nombre no cabe junto al menú, queda solo la J. */}
-          <Logo class="min-[26rem]:max-nav:hidden wide:hidden" size={40} />
-          <span class="font-display text-[1.35rem] leading-10 font-bold max-[26rem]:hidden nav:max-wide:hidden">
+          <Logo class="min-[22.5rem]:max-nav:hidden wide:hidden" size={40} />
+          <span class="font-display text-[1.1rem] leading-10 font-bold max-[22.5rem]:hidden min-[26rem]:text-[1.35rem] nav:max-wide:hidden">
             <Wordmark id="logo-menu" name={SITE.name} />
           </span>
         </a>
+        {/* En pantallas pequeñas es una barra al pie, al alcance del pulgar. */}
         <nav
-          class="order-1 flex w-full justify-around nav:order-none nav:w-auto nav:gap-1"
+          class="flex gap-1 max-nav:fixed max-nav:inset-x-4 max-nav:bottom-4 max-nav:mx-auto max-nav:max-w-sm max-nav:rounded-3xl max-nav:border max-nav:border-control max-nav:bg-glass max-nav:p-[0.35rem] max-nav:shadow-nav max-nav:backdrop-blur-[14px] print:hidden"
           aria-label={t.mainNav}
         >
-          {/* El icono va sobre el texto para que los enlaces quepan en una fila desde 320px. */}
           {NAV.map(({ id, label, icon }) => (
             <a
-              class="flex flex-col items-center gap-[0.15rem] rounded-box px-[clamp(0.25rem,(100vw-18rem)/10,1.25rem)] py-[0.4rem] text-[clamp(0.75rem,3.5vw,0.85rem)] font-medium whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=true]:bg-elevated aria-[current=true]:text-ink aria-[current=true]:inset-ring aria-[current=true]:inset-ring-active nav:flex-row nav:gap-2 nav:rounded-full nav:px-4 nav:text-[0.95rem]"
+              class="flex items-center font-medium whitespace-nowrap text-muted transition-colors hover:text-ink max-nav:flex-1 max-nav:flex-col max-nav:gap-1 max-nav:rounded-[1.15rem] max-nav:py-2 max-nav:text-xs max-nav:aria-[current=true]:bg-action max-nav:aria-[current=true]:text-white nav:gap-2 nav:rounded-full nav:px-4 nav:py-[0.4rem] nav:text-[0.95rem] nav:aria-[current=true]:bg-elevated nav:aria-[current=true]:text-ink nav:aria-[current=true]:inset-ring nav:aria-[current=true]:inset-ring-active"
               href={localePath(lang, `/#${id}`)}
               data-section={id}
               aria-current={!isNotFound && isCurrent(id) ? 'true' : undefined}
@@ -111,7 +111,8 @@ const isCurrent = (id: string) => path.startsWith(`/${id}/`);
     >
       <slot />
     </main>
-    <footer class="border-t border-line text-[0.9rem] text-muted">
+    {/* En pantallas pequeñas deja libre el espacio del menú. */}
+    <footer class="border-t border-line text-[0.9rem] text-muted max-nav:pb-20">
       <div class="wrapper flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-6">
         <span class="flex items-center gap-2">
           <Logo id="logo-pie" size={24} />© {new Date().getFullYear()} {SITE.name}

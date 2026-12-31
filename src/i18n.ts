@@ -50,6 +50,7 @@ const es = {
   aboutMeIntro:
     'Salvadoreño de nacimiento y programador por vocación. Me encanta aprender cosas nuevas para construir soluciones prácticas, disfruto tanto resolver un problema simple como levantar una arquitectura robusta. Aprovecho la IA todos los días, pero aprendí a programar antes de que existiera y no pienso soltar el código.',
   experience: 'Experiencia laboral',
+  experienceShort: 'Experiencia',
   experienceSummary:
     'Trabajo en desarrollo web desde 2018. Empecé con PHP y Laravel, luego trabajé con sitios serverless utilizando Angular y Firebase. Actualmente trabajo con React y TypeScript.',
   present: 'actualidad',
@@ -117,6 +118,7 @@ const en: typeof es = {
   aboutMeIntro:
     'Salvadoran by birth and programmer by vocation. I love learning new things to build practical solutions, and I enjoy solving a simple problem as much as building a robust architecture. I use AI every day, but I learned to code before it existed and I have no plans to let go of the code.',
   experience: 'Work experience',
+  experienceShort: 'Experience',
   experienceSummary:
     'I have worked in web development since 2018. I started with PHP and Laravel, then worked on serverless websites using Angular and Firebase. I currently work with React and TypeScript.',
   present: 'present',

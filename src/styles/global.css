@@ -122,14 +122,15 @@
 
 @layer base {
   :root {
-    /* Alto aproximado del encabezado flotante; en móvil el menú ocupa una segunda fila. */
-    --header-height: 8.25rem;
+    /* Alto aproximado del encabezado flotante. */
+    --header-height: 5rem;
     --focus-color: var(--color-link);
     color-scheme: dark;
     scroll-padding-top: calc(var(--header-height) + 1.5rem);
 
-    @variant nav {
-      --header-height: 5rem;
+    /* En pantallas pequeñas, el menú flota abajo. */
+    @variant max-nav {
+      scroll-padding-bottom: 6rem;
     }
 
     @variant motion-safe {

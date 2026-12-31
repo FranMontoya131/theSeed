@@ -46,7 +46,7 @@ export const NAV = (
     { id: 'blog', label: 'blog', icon: 'M6 3h12v18H6ZM9.5 8h5M9.5 12h5M9.5 16h3' },
     {
       id: 'experiencia',
-      label: 'experience',
+      label: 'experienceShort',
       icon: 'M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M12 11.5v2',
     },
     {
